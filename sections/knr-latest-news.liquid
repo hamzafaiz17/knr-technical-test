@@ -1,0 +1,594 @@
+{{ 'knr-style.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.show_section -%}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --bg-color: {{ section.settings.bg_color }};
+    --title-color: {{ section.settings.title_color }};
+    --post-title-color: {{ section.settings.post_title_color }};
+    --post-excerpt-color: {{ section.settings.post_excerpt_color }};
+    --tag-color: {{ section.settings.tag_color }};
+    --pagination-active-color: {{ section.settings.pagination_active_color }};
+    --pagination-inactive-color: {{ section.settings.pagination_inactive_color }};
+    --title-size: {{ section.settings.title_size }}px;
+    --title-weight: {{ section.settings.title_weight }};
+    --post-title-size: {{ section.settings.post_title_size }}px;
+    --post-title-weight: {{ section.settings.post_title_weight }};
+    --post-excerpt-size: {{ section.settings.post_excerpt_size }}px;
+    --post-excerpt-line-height: {{ section.settings.post_excerpt_line_height }}px;
+    --desktop-columns: {{ section.settings.desktop_columns }};
+    --card-gap: {{ section.settings.card_gap }}px;
+    --pagination-width: {{ section.settings.pagination_width }}px;
+    --pagination-height: {{ section.settings.pagination_dot_height }}px;
+    --pagination-gap: {{ section.settings.pagination_gap }}px;
+    --desktop-padding-top: {{ section.settings.desktop_padding_top }}px;
+    --desktop-padding-bottom: {{ section.settings.desktop_padding_bottom }}px;
+    --mobile-padding-top: {{ section.settings.mobile_padding_top }}px;
+    --mobile-padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    --section-radius: {{ section.settings.section_radius }}px;
+  }
+  #shopify-section-{{ section.id }} .knr-latest-news__container {
+    max-width: {% if section.settings.container_width == 'contained' %}1440px{% else %}100%{% endif %};
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .knr-latest-news__container {
+      padding: 0 {{ section.settings.mobile_h_padding }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign blog_handle = section.settings.blog_handle
+  assign post_count = section.settings.post_count
+  assign desktop_columns = section.settings.desktop_columns | default: 4
+  assign show_section_title = section.settings.show_section_title
+  assign section_title = section.settings.section_title
+  assign show_blog_link = section.settings.show_blog_link
+  assign blog_link_text = section.settings.blog_link_text
+  assign show_post_excerpt = section.settings.show_post_excerpt
+  assign enable_slider = section.settings.enable_slider
+  assign enable_autoplay = section.settings.enable_autoplay
+  assign autoplay_speed = section.settings.autoplay_speed
+  assign show_pagination = section.settings.show_pagination
+  assign css_class = section.settings.css_class
+  assign enable_animation = section.settings.enable_animation
+
+  assign animation_attr = ''
+  if enable_animation
+    assign animation_attr = ' data-knr-animate'
+  endif
+
+  assign autoplay_attr = ''
+  if enable_autoplay
+    capture autoplay_attr
+      echo ' data-knr-autoplay data-autoplay-speed="'
+      echo autoplay_speed
+      echo '"'
+    endcapture
+  endif
+
+  assign blog = blogs[blog_handle]
+  assign articles = blog.articles | limit: post_count
+-%}
+
+<section class="knr-latest-news{% if css_class != blank %} {{ css_class }}{% endif %}"{{ animation_attr }}{{ autoplay_attr }} data-knr-latest-news role="region" aria-label="{{ section_title | escape | default: 'Latest news' }}">
+  {%- if articles.size > 0 -%}
+  <div class="knr-latest-news__container">
+    {%- if section_title != blank and show_section_title -%}
+    <div class="knr-latest-news__header">
+      <h2 class="knr-latest-news__title">{{ section_title }}</h2>
+      {%- if show_blog_link and blog_link_text != blank and blog.url != blank -%}
+      <a href="{{ blog.url }}" class="knr-latest-news__blog-link">{{ blog_link_text }}</a>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+    <div class="knr-latest-news__grid" role="list" aria-label="Article list">
+      {%- for article in articles -%}
+      <article class="knr-latest-news__card" role="listitem">
+        <a href="{{ article.url }}" class="knr-latest-news__card-link" aria-label="{{ article.title | escape }}">
+          {%- if article.image -%}
+          <div class="knr-latest-news__card-image">
+            <img
+              src="{{ article.image | image_url: width: 600 }}"
+              alt="{{ article.image.alt | escape | default: article.title | escape }}"
+              loading="lazy"
+              width="600"
+              height="{{ 600 | divided_by: article.image.aspect_ratio | round }}"
+            >
+          </div>
+          {%- endif -%}
+          <div class="knr-latest-news__card-content">
+            {%- if article.tags.size > 0 -%}
+            <div class="knr-latest-news__card-tags">
+              {%- for tag in article.tags limit: 2 -%}
+              <span class="knr-latest-news__card-tag">{{ tag }}</span>
+              {%- endfor -%}
+              <div class="knr-latest-news__card-line" aria-hidden="true"></div>
+            </div>
+            {%- endif -%}
+            <h3 class="knr-latest-news__card-title">{{ article.title }}</h3>
+            {%- if show_post_excerpt and article.excerpt_or_content != blank -%}
+            <p class="knr-latest-news__card-excerpt">{{ article.excerpt_or_content | strip_html | truncate: 150 }}</p>
+            {%- endif -%}
+          </div>
+        </a>
+      </article>
+      {%- endfor -%}
+    </div>
+
+    {%- if enable_slider and articles.size > 1 -%}
+    <div class="knr-latest-news__slider" role="region" aria-label="Article slider" tabindex="0" data-knr-slider>
+      <div class="knr-latest-news__slider-track" data-knr-slider-track>
+        {%- for article in articles -%}
+        <div class="knr-latest-news__slide" data-knr-slide>
+          <article class="knr-latest-news__card">
+            <a href="{{ article.url }}" class="knr-latest-news__card-link" aria-label="{{ article.title | escape }}">
+              {%- if article.image -%}
+              <div class="knr-latest-news__card-image">
+                <img
+                  src="{{ article.image | image_url: width: 600 }}"
+                  alt="{{ article.image.alt | escape | default: article.title | escape }}"
+                  loading="lazy"
+                  width="600"
+                  height="{{ 600 | divided_by: article.image.aspect_ratio | round }}"
+                >
+              </div>
+              {%- endif -%}
+              <div class="knr-latest-news__card-content">
+                {%- if article.tags.size > 0 -%}
+                <div class="knr-latest-news__card-tags">
+                  {%- for tag in article.tags limit: 2 -%}
+                  <span class="knr-latest-news__card-tag">{{ tag }}</span>
+                  {%- endfor -%}
+                  <div class="knr-latest-news__card-line" aria-hidden="true"></div>
+                </div>
+                {%- endif -%}
+                <h3 class="knr-latest-news__card-title">{{ article.title }}</h3>
+                {%- if show_post_excerpt and article.excerpt_or_content != blank -%}
+                <p class="knr-latest-news__card-excerpt">{{ article.excerpt_or_content | strip_html | truncate: 150 }}</p>
+                {%- endif -%}
+              </div>
+            </a>
+          </article>
+        </div>
+        {%- endfor -%}
+      </div>
+      {%- if show_pagination -%}
+      <div class="knr-latest-news__pagination" data-knr-pagination role="tablist" aria-label="Slide navigation">
+        {%- for article in articles -%}
+        <button class="knr-latest-news__dot{% if forloop.first %} is-active{% endif %}" data-knr-dot role="tab" aria-label="Slide {{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="slide-{{ section.id }}-{{ forloop.index0 }}"></button>
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+  </div>
+  {%- else -%}
+  <div class="knr-latest-news__empty">
+    <p>{{ section.settings.empty_message }}</p>
+  </div>
+  {%- endif -%}
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "KNR Latest News",
+  "tag": "section",
+  "class": "knr-latest-news-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "label": "Container width",
+      "options": [
+        { "value": "contained", "label": "Contained (1440px)" },
+        { "value": "full-width", "label": "Full width" }
+      ],
+      "default": "full-width"
+    },
+    {
+      "type": "header",
+      "content": "Blog Settings"
+    },
+    {
+      "type": "blog",
+      "id": "blog_handle",
+      "label": "Blog"
+    },
+    {
+      "type": "range",
+      "id": "post_count",
+      "label": "Number of posts to show",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Card gap",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_title",
+      "label": "Show section title",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "default": "Latest News"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_blog_link",
+      "label": "Show blog link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "blog_link_text",
+      "label": "Blog link text",
+      "default": "Voir tous les articles"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "title_weight",
+      "label": "Title weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "header",
+      "content": "Post Card"
+    },
+    {
+      "type": "range",
+      "id": "post_title_size",
+      "label": "Post title size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "post_title_weight",
+      "label": "Post title weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_post_excerpt",
+      "label": "Show post excerpt",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "post_excerpt_size",
+      "label": "Post excerpt size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "post_excerpt_line_height",
+      "label": "Post excerpt line height",
+      "min": 16,
+      "max": 36,
+      "step": 2,
+      "default": 22,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Section title color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "post_title_color",
+      "label": "Post title color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "tag_color",
+      "label": "Tag color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "post_excerpt_color",
+      "label": "Post excerpt color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "pagination_active_color",
+      "label": "Pagination active color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "pagination_inactive_color",
+      "label": "Pagination inactive color",
+      "default": "#dcd5c3"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slider",
+      "label": "Enable mobile slider",
+      "default": true,
+      "info": "Show articles in a touch slider on mobile instead of grid"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay speed (ms)",
+      "min": 2000,
+      "max": 9500,
+      "step": 500,
+      "default": 4000,
+      "unit": "ms"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show pagination dots",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "pagination_width",
+      "label": "Pagination dot width",
+      "min": 8,
+      "max": 60,
+      "step": 2,
+      "default": 26,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "pagination_dot_height",
+      "label": "Pagination dot height",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.1,
+      "default": 0.8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "pagination_gap",
+      "label": "Pagination gap",
+      "min": 2,
+      "max": 20,
+      "step": 2,
+      "default": 6,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "label": "Desktop padding top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 120,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "label": "Desktop padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 120,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile padding top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_h_padding",
+      "label": "Mobile horizontal padding",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_radius",
+      "label": "Section border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS class"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animation",
+      "label": "Enable scroll animation",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Empty State"
+    },
+    {
+      "type": "text",
+      "id": "empty_message",
+      "label": "Empty message",
+      "default": "No blog posts available."
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Latest News",
+      "settings": {
+        "show_section": true,
+        "container_width": "full-width",
+        "post_count": 4,
+        "desktop_columns": "4",
+        "card_gap": 12,
+        "show_section_title": true,
+        "section_title": "Latest News",
+        "show_blog_link": true,
+        "blog_link_text": "Voir tous les articles",
+        "title_size": 40,
+        "title_weight": "400",
+        "post_title_size": 24,
+        "post_title_weight": "500",
+        "show_post_excerpt": true,
+        "post_excerpt_size": 14,
+        "post_excerpt_line_height": 22,
+        "bg_color": "#ffffff",
+        "title_color": "#000000",
+        "post_title_color": "#000000",
+        "tag_color": "#000000",
+        "post_excerpt_color": "#666666",
+        "pagination_active_color": "#000000",
+        "pagination_inactive_color": "#dcd5c3",
+        "enable_slider": true,
+        "enable_autoplay": false,
+        "autoplay_speed": 4000,
+        "show_pagination": true,
+        "pagination_width": 26,
+        "pagination_dot_height": 0.8,
+        "pagination_gap": 6,
+        "desktop_padding_top": 120,
+        "desktop_padding_bottom": 120,
+        "mobile_padding_top": 60,
+        "mobile_padding_bottom": 60,
+        "mobile_h_padding": 24,
+        "section_radius": 0,
+        "css_class": "",
+        "enable_animation": true,
+        "empty_message": "No blog posts available."
+      }
+    }
+  ]
+}
+{% endschema %}

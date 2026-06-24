@@ -1,0 +1,567 @@
+{%- liquid
+  assign show_section = section.settings.show_section
+  assign show_mobile = section.settings.show_mobile
+
+  assign desktop_height = section.settings.desktop_height
+  assign mobile_height = section.settings.mobile_height
+
+  assign overlay_color = section.settings.overlay_color
+  assign text_color = section.settings.text_color
+  assign card_background = section.settings.card_background
+  assign card_border = section.settings.card_border_color
+  assign product_name_color = section.settings.product_name_color
+  assign price_color = section.settings.price_color
+  assign button_background = section.settings.button_background
+  assign button_text_color = section.settings.button_text_color
+  assign button_hover_background = section.settings.button_hover_background
+  assign variant_text_color = section.settings.variant_text_color
+
+  assign title_size = section.settings.title_size
+  assign title_weight = section.settings.title_weight
+  assign title_line_height = section.settings.title_line_height
+  assign product_name_size = section.settings.product_name_size
+  assign price_size = section.settings.price_size
+  assign button_font_size = section.settings.button_font_size
+
+  assign bg_image = section.settings.bg_image
+  assign bg_image_fit = section.settings.bg_image_fit
+  assign bg_image_position = section.settings.bg_image_position
+  assign show_gradient = section.settings.show_gradient
+
+  assign selected_product = section.settings.selected_product
+  assign show_product_image = section.settings.show_product_image
+  assign show_product_title = section.settings.show_product_title
+  assign show_variants = section.settings.show_variants
+  assign show_price = section.settings.show_price
+
+  assign subtitle_text = section.settings.subtitle_text
+  assign promo_title = section.settings.promo_title
+  assign reviewer_name = section.settings.reviewer_name
+  assign show_reviewer_name = section.settings.show_reviewer_name
+  assign card_product_name = section.settings.card_product_name
+  assign button_text = section.settings.button_text
+  assign show_card_mobile = section.settings.show_card_mobile
+
+  assign card_width = section.settings.card_width
+
+  assign css_class = section.settings.css_class
+  assign enable_animation = section.settings.enable_animation
+
+  assign section_id = section.id
+
+  assign product = selected_product
+  if product == blank
+    assign product = collections.all.products.first
+  endif
+  assign has_product = true
+  if product == blank
+    assign has_product = false
+  endif
+
+  if bg_image == blank and product != blank and product.featured_image != blank
+    assign bg_image = product.featured_image
+  endif
+
+  assign show_on_mobile = false
+  if show_mobile and show_card_mobile
+    assign show_on_mobile = true
+  endif
+-%}
+
+{%- if show_section -%}
+  {%- style -%}
+    #shopify-section-{{ section_id }} {
+      --section-height: {{ desktop_height }}px;
+      --mobile-height: {{ mobile_height }}px;
+      --overlay-color: {{ overlay_color }};
+      --text-color: {{ text_color }};
+      --card-bg: {{ card_background }};
+      --card-border: {{ card_border }};
+      --product-name-color: {{ product_name_color }};
+      --price-color: {{ price_color }};
+      --variant-color: {{ variant_text_color }};
+      --btn-bg: {{ button_background }};
+      --btn-text: {{ button_text_color }};
+      --btn-hover-bg: {{ button_hover_background }};
+      --title-size: {{ title_size }}px;
+      --title-weight: {{ title_weight }};
+      --title-line-height: {{ title_line_height }}px;
+      --product-name-size: {{ product_name_size }}px;
+      --price-size: {{ price_size }}px;
+      --button-size: {{ button_font_size }}px;
+      --card-width: {{ card_width }}px;
+    }
+  {%- endstyle -%}
+
+  <section
+    class="knr-promo{% if css_class != blank %} {{ css_class }}{% endif %}{% if show_on_mobile %} knr-promo--show-mobile{% endif %}"
+    data-knr-promo="{{ section_id }}"
+    {% if enable_animation %}data-knr-animate{% endif %}
+  >
+    <div
+      class="knr-promo__background"
+      style="{% if bg_image != blank %}background-image: url('{{ bg_image | image_url: width: 2000 }}');{% endif %} background-size: {{ bg_image_fit }}; background-position: {{ bg_image_position }};"
+      role="img"
+      aria-label="{{ promo_title | strip_html | default: 'Promo background' }}"
+    >
+      {%- if show_gradient -%}
+        <div class="knr-promo__overlay" aria-hidden="true"></div>
+      {%- endif -%}
+    </div>
+
+    <div class="knr-promo__content">
+      <div class="knr-promo__container">
+        <div class="knr-promo__header">
+          <div class="knr-promo__header-left">
+            {%- if subtitle_text != blank -%}
+              <span class="knr-promo__subtitle">{{ subtitle_text }}</span>
+              <div class="knr-promo__line" aria-hidden="true"></div>
+            {%- endif -%}
+          </div>
+
+          <div class="knr-promo__header-right">
+            {%- if promo_title != blank -%}
+              <h1 class="knr-promo__title">{{ promo_title }}</h1>
+            {%- endif -%}
+
+            {%- if show_reviewer_name and reviewer_name != blank -%}
+              <span class="knr-promo__reviewer-name">{{ reviewer_name }}</span>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {%- if has_product -%}
+      <div class="knr-promo__card-wrapper">
+        <div class="knr-promo__container knr-promo__card__container ">
+          <div class="knr-promo__card">
+            <div class="knr-promo__card-inner">
+              {%- if show_product_image and product.featured_image != blank -%}
+                <div class="knr-promo__card-image">
+                  <img
+                    src="{{ product.featured_image | image_url: width: 208 }}"
+                    srcset="{{ product.featured_image | image_url: width: 104 }} 1x, {{ product.featured_image | image_url: width: 208 }} 2x"
+                    alt="{{ product.title }}"
+                    loading="lazy"
+                    width="104"
+                    height="{{ 104 | divided_by: product.featured_image.aspect_ratio | round }}"
+                  >
+                </div>
+              {%- endif -%}
+
+              <div class="knr-promo__card-details">
+                <div class="knr-promo__card-info">
+                  {%- if show_product_title -%}
+                    <h3 class="knr-promo__card-title">{{ card_product_name | default: product.title }}</h3>
+                  {%- endif -%}
+
+                  {%- if show_variants and product.variants.size > 0 -%}
+                    <div class="knr-promo__card-variants" data-promo-variants>
+                      {%- for variant in product.variants -%}
+                        <button type="button"
+                          class="knr-promo__card-variant{% if forloop.first %} is-selected{% endif %}"
+                          data-promo-variant-id="{{ variant.id }}"
+                          data-promo-variant-price="{{ variant.price | money }}"
+                          aria-label="{{ variant.title | escape }}">
+                          {{ variant.title }}
+                        </button>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if show_price -%}
+                    <div class="knr-promo__card-price">{{ product.price | money }}</div>
+                  {%- endif -%}
+                </div>
+
+                <form method="post" action="{{ routes.cart_add_url }}" class="knr-promo__card-form">
+                  <input type="hidden" name="id" value="{{ product.variants.first.id }}" data-promo-variant-input>
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="knr-promo__card-button" aria-label="{{ button_text | escape }}">
+                    {{ button_text }}
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "KNR Promo",
+  "class": "knr-promo-section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show Section",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile",
+      "label": "Show on Mobile",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Banner Height"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "label": "Desktop Height",
+      "min": 400,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 720
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile Height",
+      "min": 300,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "default": 400
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Background Overlay Color",
+      "default": "#00000014"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border Color",
+      "default": "#F9F8F5"
+    },
+    {
+      "type": "color",
+      "id": "product_name_color",
+      "label": "Product Name Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Button Hover Background",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "variant_text_color",
+      "label": "Variant Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title Font Size",
+      "min": 24,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "title_weight",
+      "label": "Title Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "title_line_height",
+      "label": "Title Line Height",
+      "min": 32,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "product_name_size",
+      "label": "Product Name Size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "price_size",
+      "label": "Price Size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button Font Size",
+      "min": 12,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "header",
+      "content": "Background Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Custom Background Image",
+      "info": "Leave empty to use the selected product's featured image."
+    },
+    {
+      "type": "select",
+      "id": "bg_image_fit",
+      "label": "Background Image Fit",
+      "options": [
+        { "value": "cover", "label": "Cover" },
+        { "value": "contain", "label": "Contain" }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "select",
+      "id": "bg_image_position",
+      "label": "Background Image Position",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "top", "label": "Top" },
+        { "value": "bottom", "label": "Bottom" },
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gradient",
+      "label": "Show Gradient Overlay",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Product Selection"
+    },
+    {
+      "type": "product",
+      "id": "selected_product",
+      "label": "Select Product"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_image",
+      "label": "Show Product Image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_title",
+      "label": "Show Product Title",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_variants",
+      "label": "Show Variants",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show Price",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_text",
+      "label": "Subtitle Text",
+      "default": "Notre engagement pour une beaut\u00e9 r\u00e9g\u00e9n\u00e9r\u00e9e"
+    },
+    {
+      "type": "textarea",
+      "id": "promo_title",
+      "label": "Promo Title",
+      "default": "Fusionnant l'huile de rosier muscat, le r\u00e9tinol v\u00e9g\u00e9tal et l'extrait de cactus, notre s\u00e9rum p\u00e9n\u00e8tre en profondeur pour stimuler le renouvellement cellulaire, att\u00e9nuer les rides et redonner \u00e0 la peau son \u00e9clat et sa fermet\u00e9 naturels."
+    },
+    {
+      "type": "text",
+      "id": "reviewer_name",
+      "label": "Reviewer Name",
+      "default": "Sophie M."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reviewer_name",
+      "label": "Show Reviewer Name",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "card_product_name",
+      "label": "Card Product Name",
+      "default": "S\u00c9RUM PR\u00c9CIEUX R\u00c9G\u00c9N\u00c9RANT"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Ajouter au panier"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card_mobile",
+      "label": "Show Card on Mobile",
+      "default": false,
+      "info": "Requires 'Show on Mobile' to be enabled."
+    },
+    {
+      "type": "header",
+      "content": "Card Layout"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "Card Max Width",
+      "min": 350,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "default": 560
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS Class"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animation",
+      "label": "Enable Animation",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Promo",
+      "settings": {
+        "show_section": true,
+        "show_mobile": false,
+        "desktop_height": 600,
+        "mobile_height": 400,
+        "overlay_color": "#00000014",
+        "text_color": "#FFFFFF",
+        "card_background": "#FFFFFF",
+        "card_border_color": "#F9F8F5",
+        "product_name_color": "#000000",
+        "price_color": "#000000",
+        "button_background": "#000000",
+        "button_text_color": "#FFFFFF",
+        "button_hover_background": "#333333",
+        "variant_text_color": "#000000",
+        "title_size": 32,
+        "title_weight": "400",
+        "title_line_height": 40,
+        "product_name_size": 14,
+        "price_size": 14,
+        "button_font_size": 13,
+        "bg_image": null,
+        "bg_image_fit": "cover",
+        "bg_image_position": "center",
+        "show_gradient": true,
+        "selected_product": null,
+        "show_product_image": true,
+        "show_product_title": true,
+        "show_variants": true,
+        "show_price": true,
+        "subtitle_text": "Notre engagement pour une beaut\u00e9 r\u00e9g\u00e9n\u00e9r\u00e9e",
+        "promo_title": "Fusionnant l'huile de rosier muscat, le r\u00e9tinol v\u00e9g\u00e9tal et l'extrait de cactus, notre s\u00e9rum p\u00e9n\u00e8tre en profondeur pour stimuler le renouvellement cellulaire, att\u00e9nuer les rides et redonner \u00e0 la peau son \u00e9clat et sa fermet\u00e9 naturels.",
+        "reviewer_name": "Sophie M.",
+        "show_reviewer_name": true,
+        "card_product_name": "S\u00c9RUM PR\u00c9CIEUX R\u00c9G\u00c9N\u00c9RANT",
+        "button_text": "Ajouter au panier",
+        "show_card_mobile": false,
+        "card_width": 560,
+        "css_class": "",
+        "enable_animation": true
+      }
+    }
+  ]
+}
+{% endschema %}

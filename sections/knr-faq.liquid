@@ -1,0 +1,534 @@
+{%- liquid
+  assign show_section = section.settings.show_section
+  assign bg_color = section.settings.bg_color
+  assign title_color = section.settings.title_color
+  assign question_color = section.settings.question_color
+  assign answer_color = section.settings.answer_color
+  assign border_color = section.settings.border_color
+  assign icon_color = section.settings.icon_color
+  assign hover_color = section.settings.hover_color
+
+  assign desktop_padding_top = section.settings.desktop_padding_top
+  assign desktop_padding_bottom = section.settings.desktop_padding_bottom
+  assign desktop_h_padding = section.settings.desktop_h_padding
+  assign mobile_padding_top = section.settings.mobile_padding_top
+  assign mobile_padding_bottom = section.settings.mobile_padding_bottom
+  assign mobile_h_padding = section.settings.mobile_h_padding
+
+  assign section_title = section.settings.section_title
+  assign show_title = section.settings.show_title
+  assign title_size = section.settings.title_size
+  assign title_weight = section.settings.title_weight
+  assign title_line_height = section.settings.title_line_height
+  assign question_size = section.settings.question_size
+  assign question_weight = section.settings.question_weight
+  assign question_line_height = section.settings.question_line_height
+  assign answer_size = section.settings.answer_size
+  assign answer_line_height = section.settings.answer_line_height
+  assign max_width = section.settings.max_width
+  assign open_first = section.settings.open_first_item
+  assign content_align = section.settings.content_align
+  assign border_style = section.settings.border_style
+  assign border_width = section.settings.border_width
+  assign item_spacing = section.settings.item_spacing
+  assign single_open = section.settings.single_open
+
+  assign css_class = section.settings.css_class
+  assign container_width = section.settings.container_width
+  assign animation_duration = section.settings.animation_duration
+  assign enable_animation = section.settings.enable_animation
+
+  assign section_id = section.id
+
+  assign faqs = product.metafields.custom.faqs.value
+  assign has_faqs = false
+  if faqs != blank and faqs.size > 0
+    assign has_faqs = true
+  endif
+-%}
+
+{%- if show_section -%}
+  {%- style -%}
+    #shopify-section-{{ section_id }} {
+      --section-bg: {{ bg_color }};
+      --title-color: {{ title_color }};
+      --question-color: {{ question_color }};
+      --answer-color: {{ answer_color }};
+      --border-color: {{ border_color }};
+      --icon-color: {{ icon_color }};
+      --hover-color: {{ hover_color }};
+      --desktop-padding-top: {{ desktop_padding_top }}px;
+      --desktop-padding-bottom: {{ desktop_padding_bottom }}px;
+      --desktop-h-padding: {{ desktop_h_padding }}px;
+      --mobile-padding-top: {{ mobile_padding_top }}px;
+      --mobile-padding-bottom: {{ mobile_padding_bottom }}px;
+      --mobile-h-padding: {{ mobile_h_padding }}px;
+      --title-size: {{ title_size }}px;
+      --title-weight: {{ title_weight }};
+      --title-line-height: {{ title_line_height }}px;
+      --question-size: {{ question_size }}px;
+      --question-weight: {{ question_weight }};
+      --question-line-height: {{ question_line_height }}px;
+      --answer-size: {{ answer_size }}px;
+      --answer-line-height: {{ answer_line_height }}px;
+      --max-width: {{ max_width }}px;
+      --content-align: {{ content_align }};
+      --border-style: {{ border_style }};
+      --border-width: {{ border_width }}px;
+      --animation-duration: {{ animation_duration }}ms;
+    }
+  {%- endstyle -%}
+
+  <section
+    class="knr-faq{% if css_class != blank %} {{ css_class }}{% endif %}"
+    data-knr-faq="{{ section_id }}"
+    data-open-first="{{ open_first }}"
+    data-single-open="{{ single_open }}"
+    {% if enable_animation %}data-knr-animate{% endif %}
+  >
+    <div class="knr-faq__container{% if container_width == 'full-width' %} knr-faq__container--full{% endif %}">
+      <div class="knr-faq__inner">
+
+        {%- if show_title and section_title != blank -%}
+          <div class="knr-faq__header">
+            <h2 class="knr-faq__title">{{ section_title }}</h2>
+          </div>
+        {%- endif -%}
+
+        <div class="knr-faq__accordion">
+          {%- if has_faqs -%}
+            {%- for faq in faqs -%}
+              {%- assign item_id = "faq-" | append: section_id | append: "-" | append: forloop.index -%}
+              {%- assign panel_id = "panel-" | append: section_id | append: "-" | append: forloop.index -%}
+              {%- assign is_open = false -%}
+              {%- if open_first and forloop.first -%}
+                {%- assign is_open = true -%}
+              {%- endif -%}
+
+              <div class="knr-faq__item{% if is_open %} is-open{% endif %}" data-faq-item>
+                <button
+                  class="knr-faq__question"
+                  id="{{ item_id }}"
+                  aria-expanded="{% if is_open %}true{% else %}false{% endif %}"
+                  aria-controls="{{ panel_id }}"
+                  data-faq-toggle
+                  type="button"
+                >
+                  <span class="knr-faq__question-text">{{ faq.question }}</span>
+                  <span class="knr-faq__icon" data-faq-icon aria-hidden="true">
+                    {%- render 'icon-chevron-down' -%}
+                  </span>
+                </button>
+
+                <div
+                  class="knr-faq__answer"
+                  id="{{ panel_id }}"
+                  role="region"
+                  aria-labelledby="{{ item_id }}"
+                  data-faq-panel
+                >
+                  <div class="knr-faq__answer-content">
+                    {{ faq.answer | newline_to_br }}
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="knr-faq__empty" role="status">
+              <p>{{ section.settings.empty_message | default: 'No FAQ items available for this product.' }}</p>
+            </div>
+          {%- endif -%}
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "KNR FAQ",
+  "class": "knr-faq-section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show Section",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "label": "Desktop Padding Top",
+      "min": 60,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "min": 60,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "desktop_h_padding",
+      "label": "Desktop Horizontal Padding",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile Padding Top",
+      "min": 30,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile Padding Bottom",
+      "min": 30,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mobile_h_padding",
+      "label": "Mobile Horizontal Padding",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "question_color",
+      "label": "Question Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "answer_color",
+      "label": "Answer Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#0000003D"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "hover_color",
+      "label": "Hover Color",
+      "default": "#0000000D"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title Font Size",
+      "min": 28,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "title_weight",
+      "label": "Title Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "title_line_height",
+      "label": "Title Line Height",
+      "min": 32,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "question_size",
+      "label": "Question Font Size",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "question_weight",
+      "label": "Question Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "question_line_height",
+      "label": "Question Line Height",
+      "min": 24,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "answer_size",
+      "label": "Answer Font Size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "answer_line_height",
+      "label": "Answer Line Height",
+      "min": 18,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Questions fr\u00e9quentes"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show Title",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "FAQ Container Max Width",
+      "min": 600,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "default": 720
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first_item",
+      "label": "Open First Item By Default",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "empty_message",
+      "label": "Empty State Message",
+      "default": "No FAQ items available for this product."
+    },
+    {
+      "type": "header",
+      "content": "Layout Options"
+    },
+    {
+      "type": "select",
+      "id": "content_align",
+      "label": "Content Alignment",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "flex-start", "label": "Left" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "border_style",
+      "label": "Border Style",
+      "options": [
+        { "value": "solid", "label": "Solid" },
+        { "value": "dashed", "label": "Dashed" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border Width",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "item_spacing",
+      "label": "Item Spacing",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "single_open",
+      "label": "Only One Item Open at a Time",
+      "default": false,
+      "info": "When enabled, opening one item will close others."
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS Class"
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "label": "Container Width",
+      "options": [
+        { "value": "full-width", "label": "Full Width" },
+        { "value": "contained", "label": "Contained" }
+      ],
+      "default": "contained"
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "label": "Animation Duration",
+      "min": 200,
+      "max": 600,
+      "step": 50,
+      "unit": "ms",
+      "default": 300
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animation",
+      "label": "Enable Animation",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR FAQ",
+      "settings": {
+        "show_section": true,
+        "desktop_padding_top": 120,
+        "desktop_padding_bottom": 120,
+        "desktop_h_padding": 40,
+        "mobile_padding_top": 60,
+        "mobile_padding_bottom": 60,
+        "mobile_h_padding": 24,
+        "bg_color": "#FFFFFF",
+        "title_color": "#000000",
+        "question_color": "#000000",
+        "answer_color": "#000000",
+        "border_color": "#0000003D",
+        "icon_color": "#000000",
+        "hover_color": "#0000000D",
+        "title_size": 40,
+        "title_weight": "400",
+        "title_line_height": 48,
+        "question_size": 24,
+        "question_weight": "400",
+        "question_line_height": 32,
+        "answer_size": 14,
+        "answer_line_height": 22,
+        "section_title": "Questions fr\u00e9quentes",
+        "show_title": true,
+        "max_width": 720,
+        "open_first_item": true,
+        "empty_message": "No FAQ items available for this product.",
+        "content_align": "center",
+        "border_style": "solid",
+        "border_width": 1,
+        "item_spacing": 0,
+        "single_open": false,
+        "container_width": "contained",
+        "animation_duration": 300,
+        "enable_animation": true
+      }
+    }
+  ]
+}
+{% endschema %}

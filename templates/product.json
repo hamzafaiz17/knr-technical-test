@@ -1,0 +1,852 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "disclosures_g9mWze": {
+          "type": "disclosures",
+          "name": "t:names.disclosures",
+          "settings": {
+            "heading": "Disclosures",
+            "heading_preset": "h5",
+            "open_by_default": false,
+            "icon": "caret",
+            "disclosure_heading_preset": "h6",
+            "text_color": "",
+            "dividers": true,
+            "divider_color": "{{ settings.color_palette.color2 }}",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "grid",
+            "media_columns": "two",
+            "image_gap": 4,
+            "large_first_image": false,
+            "icons_style": "none",
+            "slideshow_controls_style": "counter",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "right",
+            "thumbnail_width": 44,
+            "thumbnail_radius": 0,
+            "aspect_ratio": "adapt",
+            "constrain_to_viewport": true,
+            "media_fit": "contain",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": true,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 28,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_icgrde": {
+              "type": "group",
+              "name": "Header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_xrnftG": {
+                  "type": "text",
+                  "name": "Product title",
+                  "settings": {
+                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-primary--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "price_tVjtKg": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "text_color": "",
+                    "padding-block-start": 4,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xrnftG",
+                "price_tVjtKg"
+              ]
+            },
+            "divider_VJhene": {
+              "type": "_divider",
+              "name": "t:names.divider",
+              "settings": {
+                "thickness": 1,
+                "corner_radius": "square",
+                "divider_color": "{{ settings.color_palette.color2 }}",
+                "width_percent": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": true,
+                "text_color": "",
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "text_aEtTtq": {
+              "type": "text",
+              "name": "Product description",
+              "settings": {
+                "text": "{{ closest.product.description }}",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-primary--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "group_icgrde",
+            "divider_VJhene",
+            "variant_picker_R3rGDr",
+            "buy_buttons_eYQEYi",
+            "text_aEtTtq"
+          ]
+        }
+      },
+      "block_order": [
+        "disclosures_g9mWze"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": false,
+        "gap": 48,
+        "enable_sticky_add_to_cart": true,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "knr_product_gallery": {
+      "type": "knr-product-gallery",
+      "settings": {
+        "show_section": true,
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "container_width": "contained",
+        "bg_color": "#ffffff",
+        "title_color": "#000000",
+        "section_title": "Galerie",
+        "show_title": false,
+        "title_size": 32,
+        "title_weight": "400",
+        "featured_height": 720,
+        "show_gallery": true,
+        "gallery_height": 600,
+        "gallery_gap": 8,
+        "image_fit": "cover",
+        "image_border_radius": 0,
+        "css_class": "",
+        "enable_animation": false
+      }
+    },
+    "knr_sidebar": {
+      "type": "knr-product-sidebar",
+      "blocks": {
+        "announcement_GRiQQk": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>En stock, livraison estimée Mercredi 25 février.</p>",
+            "icon": "none"
+          }
+        },
+        "announcement_JPkVbX": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>En stock, livraison estimée Mercredi 25 février.</p>",
+            "icon": "none"
+          }
+        },
+        "announcement_aLiqqP": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>En stock, livraison estimée Mercredi 25 février.</p>",
+            "icon": "none"
+          }
+        },
+        "announcement_TFKtwF": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>En stock, livraison estimée Mercredi 25 février.</p>",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_GRiQQk",
+        "announcement_JPkVbX",
+        "announcement_aLiqqP",
+        "announcement_TFKtwF"
+      ],
+      "settings": {
+        "tab_1_label": "Description",
+        "tab_2_label": "Bienfaits",
+        "tab_3_label": "Ingrédients clés",
+        "tab_4_label": "Type de peaux",
+        "upsell_title": "Complétez votre rituel",
+        "ann_font_size": 10,
+        "ann_text_color": "#555555",
+        "ann_line_height": 14,
+        "ann_letter_spacing": -2,
+        "ann_dot_color": "#d0ceca",
+        "ann_dot_active_color": "#000000",
+        "ann_dot_width": 20,
+        "ann_dot_height": 2
+      }
+    },
+    "knr_promo": {
+      "type": "knr-promo",
+      "settings": {
+        "show_section": true,
+        "show_mobile": true,
+        "desktop_height": 820,
+        "mobile_height": 400,
+        "overlay_color": "#00000014",
+        "text_color": "#ffffff",
+        "card_background": "#ffffff",
+        "card_border_color": "#f9f8f5",
+        "product_name_color": "#000000",
+        "price_color": "#000000",
+        "button_background": "#000000",
+        "button_text_color": "#ffffff",
+        "button_hover_background": "#333333",
+        "variant_text_color": "#000000",
+        "title_size": 32,
+        "title_weight": "400",
+        "title_line_height": 40,
+        "product_name_size": 14,
+        "price_size": 14,
+        "button_font_size": 13,
+        "bg_image": "shopify://shop_images/Product_Image_a9ab4536-1d49-45f8-baf1-1e77b4502c75.jpg",
+        "bg_image_fit": "cover",
+        "bg_image_position": "center",
+        "show_gradient": true,
+        "selected_product": "",
+        "show_product_image": true,
+        "show_product_title": true,
+        "show_variants": true,
+        "show_price": true,
+        "subtitle_text": "Notre engagement pour une beauté régénérée",
+        "promo_title": "Fusionnant l'huile de rosier muscat, le rétinol végétal et l'extrait de cactus, notre sérum pénètre en profondeur pour stimuler le renouvellement cellulaire, atténuer les rides et redonner à la peau son éclat et sa fermeté naturels.",
+        "reviewer_name": "Sophie M.",
+        "show_reviewer_name": true,
+        "card_product_name": "SÉRUM PRÉCIEUX RÉGÉNÉRANT",
+        "button_text": "Ajouter au panier",
+        "show_card_mobile": true,
+        "card_width": 560,
+        "css_class": "",
+        "enable_animation": true
+      }
+    },
+    "knr_how_to_use": {
+      "type": "knr-how-to-use",
+      "settings": {
+        "show_section": true,
+        "desktop_padding_top": 20,
+        "desktop_padding_bottom": 120,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 60,
+        "bg_color": "#ffffff",
+        "title_color": "#000000",
+        "step_number_color": "#000000",
+        "step_title_color": "#000000",
+        "desc_color": "#000000",
+        "pagination_active_color": "#000000",
+        "pagination_inactive_color": "#dcd5c3",
+        "title_size": 32,
+        "title_weight": "400",
+        "step_number_size": 14,
+        "step_number_weight": "400",
+        "step_title_size": 24,
+        "step_title_weight": "400",
+        "desc_size": 14,
+        "desc_line_height": 22,
+        "section_title": "How to use",
+        "show_section_title": true,
+        "image_aspect": "square",
+        "image_fit": "cover",
+        "empty_message": "No how-to-use steps available for this product.",
+        "desktop_columns": "3",
+        "card_gap": 8,
+        "card_max_width": 450,
+        "content_align": "flex-start",
+        "enable_slider": true,
+        "slides_per_view": 1,
+        "autoplay_speed": 4000,
+        "enable_autoplay": false,
+        "show_pagination": true,
+        "pagination_shape": "rectangle",
+        "pagination_width": 26,
+        "pagination_height": 2,
+        "show_arrows": false,
+        "css_class": "",
+        "container_width": "full-width",
+        "enable_animation": true
+      }
+    },
+    "product_recommendations_qggXJq": {
+      "type": "product-recommendations",
+      "blocks": {
+        "text_cbcgyb": {
+          "type": "text",
+          "name": "t:names.header",
+          "settings": {
+            "text": "<h3>You may also like </h3>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h4",
+            "font": "var(--font-primary--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 8,
+            "background_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_DNizbJ": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_M7MJkb": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_gLWgA6": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_DNizbJ",
+            "product_title_M7MJkb",
+            "price_gLWgA6"
+          ]
+        }
+      },
+      "block_order": [
+        "text_cbcgyb"
+      ],
+      "disabled": true,
+      "name": "t:names.product_recommendations",
+      "settings": {
+        "product": "{{ closest.product }}",
+        "recommendation_type": "related",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 4,
+        "columns": 4,
+        "mobile_columns": "2",
+        "columns_gap": 12,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "gap": 28,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "knr_before_after": {
+      "type": "knr-before-after",
+      "settings": {
+        "show_section": true,
+        "desktop_padding_top": 80,
+        "desktop_padding_bottom": 80,
+        "desktop_h_padding": 80,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "mobile_h_padding": 24,
+        "bg_color": "#f9f8f5",
+        "title_color": "#000000",
+        "desc_color": "#000000",
+        "label_color": "#1a1a1a",
+        "divider_color": "#ffffff",
+        "handle_bg": "#ffffff",
+        "handle_bar_color": "#1a1a1a",
+        "title_size": 40,
+        "title_weight": "400",
+        "title_line_height": 48,
+        "desc_size": 14,
+        "desc_line_height": 22,
+        "label_size": 22,
+        "label_spacing": 0,
+        "section_title": "Ce que disent nos clientes",
+        "section_description": "Des transformations visibles dès 4 semaines. Nos clientes témoignent d'une peau visiblement régénérée, plus ferme et lumineuse.",
+        "before_label": "BEFORE",
+        "after_label": "AFTER",
+        "show_labels": true,
+        "no_images_text": "No before/after images available for this product.",
+        "image_max_width": 1280,
+        "image_fit": "cover",
+        "image_border_radius": 0,
+        "show_divider": true,
+        "show_handle": true,
+        "handle_size": 68,
+        "css_class": "",
+        "container_width": "contained",
+        "enable_animation": true
+      }
+    },
+    "knr_testimonial_slider_ACUrTK": {
+      "type": "knr-testimonial-slider",
+      "name": "KNR Testimonial Slider",
+      "settings": {
+        "bg_color": "#f9f8f5",
+        "text_color": "#1a1a1a",
+        "star_color": "#b5a282",
+        "autoplay": false,
+        "autoplay_speed": 5,
+        "quote_size": 30,
+        "quote_size_mobile": 20
+      }
+    },
+    "knr_faq": {
+      "type": "knr-faq",
+      "settings": {
+        "show_section": true,
+        "desktop_padding_top": 120,
+        "desktop_padding_bottom": 120,
+        "desktop_h_padding": 40,
+        "mobile_padding_top": 60,
+        "mobile_padding_bottom": 60,
+        "mobile_h_padding": 24,
+        "bg_color": "#ffffff",
+        "title_color": "#000000",
+        "question_color": "#000000",
+        "answer_color": "#000000",
+        "border_color": "#0000003d",
+        "icon_color": "#000000",
+        "hover_color": "#0000000d",
+        "title_size": 40,
+        "title_weight": "400",
+        "title_line_height": 48,
+        "question_size": 24,
+        "question_weight": "400",
+        "question_line_height": 32,
+        "answer_size": 14,
+        "answer_line_height": 22,
+        "section_title": "Questions fréquentes",
+        "show_title": true,
+        "max_width": 720,
+        "open_first_item": true,
+        "empty_message": "No FAQ items available for this product.",
+        "content_align": "center",
+        "border_style": "solid",
+        "border_width": 1,
+        "item_spacing": 0,
+        "single_open": true,
+        "css_class": "",
+        "container_width": "contained",
+        "animation_duration": 300,
+        "enable_animation": true
+      }
+    },
+    "knr_product_reviews_34dNH3": {
+      "type": "knr-product-reviews",
+      "name": "KNR Product Reviews",
+      "settings": {
+        "heading": "Avis clients",
+        "heading_alignment": "center",
+        "max_width": 720,
+        "reviews_per_page": 3,
+        "write_review_link": "",
+        "ask_question_link": "",
+        "filter_font_size": 12,
+        "filter_font_weight": "400",
+        "filter_line_height": 20,
+        "card_date_font_size": 10,
+        "card_author_font_size": 12,
+        "card_body_font_size": 12,
+        "card_line_height": 20,
+        "avg_rating_font_size": 10,
+        "bar_height": 12,
+        "bar_border_radius": 0,
+        "badge_border_radius": 2,
+        "badge_border_width": 0.5
+      }
+    },
+    "knr_latest_news": {
+      "type": "knr-latest-news",
+      "settings": {
+        "show_section": true,
+        "container_width": "full-width",
+        "blog_handle": "news",
+        "post_count": 4,
+        "desktop_columns": "4",
+        "card_gap": 12,
+        "show_section_title": true,
+        "section_title": "Latest News",
+        "show_blog_link": true,
+        "blog_link_text": "Voir tous les articles",
+        "title_size": 40,
+        "title_weight": "400",
+        "post_title_size": 24,
+        "post_title_weight": "500",
+        "show_post_excerpt": true,
+        "post_excerpt_size": 14,
+        "post_excerpt_line_height": 22,
+        "bg_color": "#ffffff",
+        "title_color": "#000000",
+        "post_title_color": "#000000",
+        "tag_color": "#000000",
+        "post_excerpt_color": "#666666",
+        "pagination_active_color": "#000000",
+        "pagination_inactive_color": "#dcd5c3",
+        "enable_slider": true,
+        "enable_autoplay": false,
+        "autoplay_speed": 4000,
+        "show_pagination": true,
+        "pagination_width": 26,
+        "pagination_dot_height": 0.8,
+        "pagination_gap": 6,
+        "desktop_padding_top": 120,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 60,
+        "mobile_padding_bottom": 60,
+        "mobile_h_padding": 24,
+        "section_radius": 0,
+        "css_class": "",
+        "enable_animation": true,
+        "empty_message": "No blog posts available."
+      }
+    },
+    "knr_newsletter_eK9p4U": {
+      "type": "knr-newsletter",
+      "name": "KNR Newsletter",
+      "settings": {
+        "show_section": true,
+        "section_image": "shopify://shop_images/Reinsurance_Image.jpg",
+        "desktop_padding": 120,
+        "mobile_padding_vert": 0,
+        "mobile_padding_horiz": 24,
+        "bg_color": "#ffffff",
+        "heading_color": "#000000",
+        "trust_badge_color": "#000000",
+        "input_bg": "#ffffff",
+        "input_text_color": "#000000",
+        "input_border_color": "#dcd5c3",
+        "input_focus_color": "#000000",
+        "button_bg": "#000000",
+        "button_text_color": "#ffffff",
+        "button_hover_bg": "#333333",
+        "button_hover_text_color": "#ffffff",
+        "heading_text": "Sérum précieux régénérant — l'alliance de la science botanique et du luxe naturel pour une peau visiblement rajeunie en 4 semaines.",
+        "input_placeholder": "E-mail",
+        "button_text": "S'inscrire",
+        "show_trust_badge": true,
+        "content_alignment": "left",
+        "trust_badge_text": "Formule brevetée, testée dermatologiquement, 97 % d'ingrédients d'origine naturelle.",
+        "css_class": "",
+        "enable_animation": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "knr_product_gallery",
+    "knr_sidebar",
+    "knr_promo",
+    "knr_how_to_use",
+    "product_recommendations_qggXJq",
+    "knr_before_after",
+    "knr_testimonial_slider_ACUrTK",
+    "knr_faq",
+    "knr_product_reviews_34dNH3",
+    "knr_latest_news",
+    "knr_newsletter_eK9p4U"
+  ]
+}

@@ -1,0 +1,867 @@
+{%- liquid
+  assign show_section = section.settings.show_section
+  assign desktop_padding = section.settings.desktop_padding
+  assign mobile_padding_vert = section.settings.mobile_padding_vert
+  assign mobile_padding_horiz = section.settings.mobile_padding_horiz
+
+  assign bg_color = section.settings.bg_color
+  assign heading_color = section.settings.heading_color
+  assign trust_badge_color = section.settings.trust_badge_color
+  assign input_bg = section.settings.input_bg
+  assign input_text_color = section.settings.input_text_color
+  assign input_border_color = section.settings.input_border_color
+  assign input_focus_color = section.settings.input_focus_color
+  assign button_bg = section.settings.button_bg
+  assign button_text_color = section.settings.button_text_color
+  assign button_hover_bg = section.settings.button_hover_bg
+  assign button_hover_text_color = section.settings.button_hover_text_color
+
+  assign heading_text = section.settings.heading_text
+  assign input_placeholder = section.settings.input_placeholder
+  assign button_text = section.settings.button_text
+  assign trust_badge_text = section.settings.trust_badge_text
+  assign show_trust_badge = section.settings.show_trust_badge
+  assign section_image = section.settings.section_image
+  assign content_alignment = section.settings.content_alignment | default: 'left'
+  assign content_align_value = 'flex-start'
+  if content_alignment == 'center'
+    assign content_align_value = 'center'
+  elsif content_alignment == 'right'
+    assign content_align_value = 'flex-end'
+  endif
+
+  assign heading_size = section.settings.heading_size
+  assign heading_line_height = section.settings.heading_line_height
+  assign content_gap = section.settings.content_gap
+  assign image_max_height = section.settings.image_max_height
+  assign input_height = section.settings.input_height
+  assign input_font_size = section.settings.input_font_size
+  assign button_width = section.settings.button_width
+  assign button_font_size = section.settings.button_font_size
+  assign trust_badge_size = section.settings.trust_badge_size
+  assign inner_gap = section.settings.inner_gap
+  assign inner_h_padding = section.settings.inner_h_padding
+  assign mobile_image_height = section.settings.mobile_image_height
+  assign mobile_heading_size = section.settings.mobile_heading_size
+  assign mobile_heading_line_height = section.settings.mobile_heading_line_height
+  assign mobile_content_gap = section.settings.mobile_content_gap
+
+  assign css_class = section.settings.css_class
+  assign enable_animation = section.settings.enable_animation
+
+  assign section_id = section.id
+  assign form_id = 'newsletter-form-' | append: section_id
+-%}
+
+{%- if show_section -%}
+  {%- style -%}
+    #shopify-section-{{ section_id }} {
+      --knr-newsletter-bg: {{ bg_color }};
+      --knr-newsletter-heading-color: {{ heading_color }};
+      --knr-newsletter-trust-color: {{ trust_badge_color }};
+      --knr-newsletter-input-bg: {{ input_bg }};
+      --knr-newsletter-input-text: {{ input_text_color }};
+      --knr-newsletter-input-border: {{ input_border_color }};
+      --knr-newsletter-input-focus: {{ input_focus_color }};
+      --knr-newsletter-button-bg: {{ button_bg }};
+      --knr-newsletter-button-text: {{ button_text_color }};
+      --knr-newsletter-button-hover-bg: {{ button_hover_bg }};
+      --knr-newsletter-button-hover-text: {{ button_hover_text_color }};
+      --knr-newsletter-padding-desktop: {{ desktop_padding }}px;
+      --knr-newsletter-padding-mobile-vert: {{ mobile_padding_vert }}px;
+      --knr-newsletter-padding-mobile-horiz: {{ mobile_padding_horiz }}px;
+      --knr-newsletter-heading-size: {{ heading_size }}px;
+      --knr-newsletter-heading-line-height: {{ heading_line_height }}px;
+      --knr-newsletter-content-gap: {{ content_gap }}px;
+      --knr-newsletter-image-max-height: {{ image_max_height }}px;
+      --knr-newsletter-input-height: {{ input_height }}px;
+      --knr-newsletter-input-font-size: {{ input_font_size }}px;
+      --knr-newsletter-button-width: {{ button_width }}px;
+      --knr-newsletter-button-font-size: {{ button_font_size }}px;
+      --knr-newsletter-trust-size: {{ trust_badge_size }}px;
+      --knr-newsletter-inner-gap: {{ inner_gap }}px;
+      --knr-newsletter-inner-h-padding: {{ inner_h_padding }}px;
+      --knr-newsletter-mobile-image-height: {{ mobile_image_height }}px;
+      --knr-newsletter-mobile-heading-size: {{ mobile_heading_size }}px;
+      --knr-newsletter-mobile-heading-line-height: {{ mobile_heading_line_height }}px;
+      --knr-newsletter-mobile-content-gap: {{ mobile_content_gap }}px;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter {
+      width: 100%;
+      background-color: var(--knr-newsletter-bg, #FFFFFF);
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__inner {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: var(--knr-newsletter-padding-desktop, 120px) var(--knr-newsletter-inner-h-padding, 40px);
+      max-width: 100%;
+      width: 100%;
+      margin: 0 auto;
+      gap: var(--knr-newsletter-inner-gap, 40px);
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__image-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__image {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: var(--knr-newsletter-image-max-height, 540px);
+      object-fit: cover;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__image-placeholder {
+      width: 100%;
+      height: var(--knr-newsletter-image-max-height, 540px);
+      background-color: #F0EDE4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: #999;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__content-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: {{ content_align_value }};
+      padding: 0px var(--knr-newsletter-inner-h-padding, 40px);
+      min-width: 0;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__content {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: {{ content_align_value }};
+      text-align: {{ content_alignment }};
+      gap: var(--knr-newsletter-content-gap, 40px);
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__heading {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: var(--knr-newsletter-heading-size, 40px);
+      line-height: var(--knr-newsletter-heading-line-height, 48px);
+      letter-spacing: -0.04em;
+      color: var(--knr-newsletter-heading-color, #000000);
+      margin: 0;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__form-wrapper {
+      width: 100%;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__form {
+      width: 100%;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__field-group {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      padding: 0px 0px 0px 24px;
+      gap: 10px;
+      width: 100%;
+      height: var(--knr-newsletter-input-height, 48px);
+      border: 0.8px solid var(--knr-newsletter-input-border, #DCD5C3);
+      border-radius: 2px;
+      box-sizing: border-box;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: var(--knr-newsletter-input-font-size, 12px);
+      line-height: 20px;
+      letter-spacing: -0.02em;
+      color: var(--knr-newsletter-input-text, #000000);
+      background: transparent;
+      border: none;
+      outline: none;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__input::placeholder {
+      color: var(--knr-newsletter-input-text, #000000);
+      opacity: 0.5;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__input:focus {
+      border-color: var(--knr-newsletter-input-focus, #000000);
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__field-group:focus-within {
+      border-color: var(--knr-newsletter-input-focus, #000000);
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__button {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 24px;
+      gap: 10px;
+      width: var(--knr-newsletter-button-width, 160px);
+      min-width: var(--knr-newsletter-button-width, 160px);
+      height: var(--knr-newsletter-input-height, 48px);
+      background: var(--knr-newsletter-button-bg, #000000);
+      border-radius: 0px 2px 2px 0px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: var(--knr-newsletter-button-font-size, 13px);
+      line-height: 21px;
+      letter-spacing: -0.02em;
+      color: var(--knr-newsletter-button-text, #FFFFFF);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      margin-right: -1px;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__button:hover {
+      background-color: var(--knr-newsletter-button-hover-bg, #333333);
+      color: var(--knr-newsletter-button-hover-text, #FFFFFF);
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__button:focus-visible {
+      outline: 2px solid var(--knr-newsletter-input-focus, #000000);
+      outline-offset: 2px;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__success {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: #2ecc71;
+      margin: 0;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__trust-badge {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: var(--knr-newsletter-trust-size, 10px);
+      line-height: 14px;
+      letter-spacing: -0.02em;
+      color: var(--knr-newsletter-trust-color, #000000);
+      margin: 0;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter__errors ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      color: #e74c3c;
+    }
+
+    /* Animation */
+    #shopify-section-{{ section_id }} .knr-newsletter--animated .knr-newsletter__content {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #shopify-section-{{ section_id }} .knr-newsletter--animated .knr-newsletter__content--visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tablet */
+    @media screen and (max-width: 1023px) {
+      #shopify-section-{{ section_id }} .knr-newsletter__inner {
+        padding: var(--knr-newsletter-padding-desktop, 120px) 32px;
+        gap: 32px;
+      }
+
+      #shopify-section-{{ section_id }} .knr-newsletter__content-col {
+        padding: 0px 24px;
+      }
+
+      #shopify-section-{{ section_id }} .knr-newsletter__heading {
+        font-size: 36px;
+        line-height: 44px;
+      }
+    }
+
+    /* Mobile */
+    @media screen and (max-width: 767px) {
+      #shopify-section-{{ section_id }} .knr-newsletter__inner {
+        flex-direction: column;
+        padding: var(--knr-newsletter-padding-mobile-vert, 0px) var(--knr-newsletter-padding-mobile-horiz, 24px) 64px;
+        gap: var(--knr-newsletter-mobile-content-gap, 24px);
+      }
+
+      #shopify-section-{{ section_id }} .knr-newsletter__image-col {
+        width: 100%;
+      }
+
+      #shopify-section-{{ section_id }} .knr-newsletter__image {
+        max-height: var(--knr-newsletter-mobile-image-height, 230px);
+        width: 100%;
+        object-fit: cover;
+      }
+
+      #shopify-section-{{ section_id }} .knr-newsletter__image-placeholder {
+        height: var(--knr-newsletter-mobile-image-height, 230px);
+      }
+
+      #shopify-section-{{ section_id }} .knr-newsletter__content-col {
+        padding: 0px;
+        align-items: flex-start;
+      }
+
+      #shopify-section-{{ section_id }} .knr-newsletter__content {
+        gap: var(--knr-newsletter-mobile-content-gap, 24px);
+      }
+
+      #shopify-section-{{ section_id }} .knr-newsletter__heading {
+        font-size: var(--knr-newsletter-mobile-heading-size, 32px);
+        line-height: var(--knr-newsletter-mobile-heading-line-height, 40px);
+      }
+
+      #shopify-section-{{ section_id }} .knr-newsletter__field-group {
+        padding: 0px 0px 0px 16px;
+        flex-wrap: wrap;
+        height: auto;
+        border: none;
+        gap: 10px;
+      }
+
+      #shopify-section-{{ section_id }} .knr-newsletter__input {
+        height: 48px;
+        padding: 0 16px;
+        border: 0.8px solid var(--knr-newsletter-input-border, #DCD5C3);
+        border-radius: 2px;
+        width: 100%;
+        flex: none;
+      }
+
+      #shopify-section-{{ section_id }} .knr-newsletter__button {
+        width: 100%;
+        min-width: 0;
+        border-radius: 2px;
+        margin-right: 0;
+      }
+    }
+  {%- endstyle -%}
+
+  <section
+    class="knr-newsletter{% if css_class != blank %} {{ css_class }}{% endif %}{% if enable_animation %} knr-newsletter--animated{% endif %}"
+    id="knr-newsletter-{{ section_id }}"
+  >
+    <div class="knr-newsletter__inner">
+      <div class="knr-newsletter__image-col">
+        {%- if section_image != blank -%}
+          <img
+            class="knr-newsletter__image"
+            src="{{ section_image | image_url: width: 680 }}"
+            srcset="{{ section_image | image_url: width: 680 }} 1x, {{ section_image | image_url: width: 1360 }} 2x"
+            alt=""
+            width="680"
+            height="{{ 680 | divided_by: section_image.aspect_ratio | round }}"
+            loading="lazy"
+          >
+        {%- else -%}
+          <div class="knr-newsletter__image-placeholder">
+            Select an image in theme settings
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="knr-newsletter__content-col">
+        <div class="knr-newsletter__content">
+          {%- if heading_text != blank -%}
+            <h2 class="knr-newsletter__heading">{{ heading_text }}</h2>
+          {%- endif -%}
+
+          <div class="knr-newsletter__form-wrapper">
+            {%- form 'customer', id: form_id, class: 'knr-newsletter__form' -%}
+              {{ form.errors | default_errors }}
+              {%- if form.posted_successfully? -%}
+                <p class="knr-newsletter__success" tabindex="-1" data-knr-newsletter-success>
+                  Merci de votre inscription !
+                </p>
+              {%- else -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="knr-newsletter__field-group">
+                  <label for="newsletter-email-{{ section_id }}" class="knr-newsletter__visually-hidden">{{ input_placeholder }}</label>
+                  <input
+                    id="newsletter-email-{{ section_id }}"
+                    class="knr-newsletter__input"
+                    type="email"
+                    name="contact[email]"
+                    value="{{ form.email }}"
+                    placeholder="{{ input_placeholder }}"
+                    aria-required="true"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    autocomplete="email"
+                    required
+                    pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
+                  >
+                  <button type="submit" class="knr-newsletter__button">
+                    {{ button_text }}
+                  </button>
+                </div>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+
+          {%- if show_trust_badge and trust_badge_text != blank -%}
+            <p class="knr-newsletter__trust-badge">{{ trust_badge_text }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      var section = document.getElementById('knr-newsletter-{{ section_id }}');
+      if (!section) return;
+      var successEl = section.querySelector('[data-knr-newsletter-success]');
+      if (successEl) successEl.focus();
+      {% if enable_animation %}
+        var content = section.querySelector('.knr-newsletter__content');
+        if (content && 'IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                content.classList.add('knr-newsletter__content--visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15 });
+          observer.observe(content);
+        }
+      {% endif %}
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "KNR Newsletter",
+  "class": "knr-newsletter-section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show Section",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Section Image"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding",
+      "label": "Desktop Padding (top/bottom)",
+      "min": 40,
+      "max": 160,
+      "step": 10,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_vert",
+      "label": "Mobile Padding Vertical",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horiz",
+      "label": "Mobile Padding Horizontal",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "trust_badge_color",
+      "label": "Trust Badge Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "input_bg",
+      "label": "Input Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "input_text_color",
+      "label": "Input Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "Input Border Color",
+      "default": "#DCD5C3"
+    },
+    {
+      "type": "color",
+      "id": "input_focus_color",
+      "label": "Input Focus Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg",
+      "label": "Button Hover Background",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Button Hover Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Spacing & Sizing"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "label": "Heading Line Height",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "content_gap",
+      "label": "Content Gap",
+      "min": 8,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "image_max_height",
+      "label": "Image Max Height",
+      "min": 200,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 540
+    },
+    {
+      "type": "range",
+      "id": "input_height",
+      "label": "Input/Button Height",
+      "min": 32,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "input_font_size",
+      "label": "Input Font Size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_width",
+      "label": "Button Width",
+      "min": 80,
+      "max": 280,
+      "step": 10,
+      "unit": "px",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button Font Size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "trust_badge_size",
+      "label": "Trust Badge Font Size",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "inner_gap",
+      "label": "Inner Columns Gap",
+      "min": 8,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "inner_h_padding",
+      "label": "Inner Horizontal Padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_image_height",
+      "label": "Mobile Image Max Height",
+      "min": 120,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 230
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile Heading Font Size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_line_height",
+      "label": "Mobile Heading Line Height",
+      "min": 20,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_content_gap",
+      "label": "Mobile Content Gap",
+      "min": 8,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_text",
+      "label": "Heading Text",
+      "default": "Sérum précieux régénérant — l'alliance de la science botanique et du luxe naturel pour une peau visiblement rajeunie en 4 semaines."
+    },
+    {
+      "type": "text",
+      "id": "input_placeholder",
+      "label": "Input Placeholder",
+      "default": "E-mail"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "S'inscrire"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_badge",
+      "label": "Show Trust Badge",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content Alignment",
+      "options": [
+        {"value": "left", "label": "Left"},
+        {"value": "center", "label": "Center"},
+        {"value": "right", "label": "Right"}
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "trust_badge_text",
+      "label": "Trust Badge Text",
+      "default": "Formule brevetée, testée dermatologiquement, 97 % d'ingrédients d'origine naturelle."
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS Class"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animation",
+      "label": "Enable Animation",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Newsletter",
+      "settings": {
+        "show_section": true,
+        "section_image": null,
+        "desktop_padding": 120,
+        "mobile_padding_vert": 0,
+        "mobile_padding_horiz": 24,
+        "bg_color": "#FFFFFF",
+        "heading_color": "#000000",
+        "trust_badge_color": "#000000",
+        "input_bg": "#FFFFFF",
+        "input_text_color": "#000000",
+        "input_border_color": "#DCD5C3",
+        "input_focus_color": "#000000",
+        "button_bg": "#000000",
+        "button_text_color": "#FFFFFF",
+        "button_hover_bg": "#333333",
+        "button_hover_text_color": "#FFFFFF",
+        "heading_text": "Sérum précieux régénérant — l'alliance de la science botanique et du luxe naturel pour une peau visiblement rajeunie en 4 semaines.",
+        "input_placeholder": "E-mail",
+        "button_text": "S'inscrire",
+        "show_trust_badge": true,
+        "trust_badge_text": "Formule brevetée, testée dermatologiquement, 97 % d'ingrédients d'origine naturelle.",
+        "content_alignment": "left",
+        "heading_size": 40,
+        "heading_line_height": 48,
+        "content_gap": 40,
+        "image_max_height": 540,
+        "input_height": 48,
+        "input_font_size": 12,
+        "button_width": 160,
+        "button_font_size": 13,
+        "trust_badge_size": 10,
+        "inner_gap": 40,
+        "inner_h_padding": 40,
+        "mobile_image_height": 230,
+        "mobile_heading_size": 32,
+        "mobile_heading_line_height": 40,
+        "mobile_content_gap": 24,
+        "enable_animation": false
+      }
+    }
+  ]
+}
+{% endschema %}

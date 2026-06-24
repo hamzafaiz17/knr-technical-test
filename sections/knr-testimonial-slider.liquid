@@ -1,0 +1,298 @@
+{%- liquid
+  assign section_id = section.id
+  assign bg_color = section.settings.bg_color
+  assign text_color = section.settings.text_color
+  assign star_color = section.settings.star_color
+  assign autoplay_enabled = section.settings.autoplay
+  assign autoplay_speed = section.settings.autoplay_speed | default: 5
+  assign quote_size = section.settings.quote_size | default: 30
+  assign quote_size_mobile = section.settings.quote_size_mobile | default: 20
+
+  assign all_reviews = product.metafields.custom.reviews.value
+  assign featured_reviews = all_reviews
+  assign total_featured = featured_reviews | size
+-%}
+
+{%- style -%}
+  .knr-testimonial-slider--{{ section_id }} {
+    font-family: 'Inter', sans-serif;
+    background: {{ bg_color }};
+    padding: 80px 20px ;
+  }
+  .knr-testimonial-slider--{{ section_id }} *,
+  .knr-testimonial-slider--{{ section_id }} *::before,
+  .knr-testimonial-slider--{{ section_id }} *::after {
+    box-sizing: border-box;
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__track {
+    display: flex;
+    transition: transform 0.4s ease;
+    will-change: transform;
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__slide {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__stars {
+    font-size: 16px;
+    line-height: 1;
+    color: {{ star_color }};
+    white-space: nowrap;
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__star--filled {
+    color: {{ star_color }};
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__star--empty {
+    color: {{ star_color }};
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__author {
+    font-size: 14px;
+    font-weight: 500;
+    color: {{ star_color }};
+    line-height: 1;
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: {{ quote_size }}px;
+    line-height: 40px;
+    letter-spacing: -0.04em;
+    text-align: center;
+    vertical-align: middle;
+    color: {{ text_color }};
+    max-width: 850px;
+    margin: 32px auto 0;
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 48px;
+    gap: 48px;
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__nav--hidden {
+    display: none;
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__arrow {
+    font-size: 22px;
+    color: {{ text_color }};
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+    line-height: 1;
+    font-family: 'Inter', sans-serif;
+    opacity: 0.5;
+  }
+  .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__arrow:hover {
+    opacity: 1;
+  }
+
+  @media (max-width: 767px) {
+    .knr-testimonial-slider--{{ section_id }} {
+      padding: 56px 20px;
+    }
+    .knr-testimonial-slider--{{ section_id }} .knr-testimonial-slider__body {
+      font-size: {{ quote_size_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="knr-testimonial-slider-{{ section_id }}"
+  class="knr-testimonial-slider knr-testimonial-slider--{{ section_id }}"
+  data-total-slides="{{ total_featured }}"
+  data-autoplay="{{ autoplay_enabled }}"
+  data-autoplay-speed="{{ autoplay_speed }}"
+  aria-label="Témoignages clients"
+>
+  <div class="knr-testimonial-slider__container">
+    <div class="knr-testimonial-slider__track">
+      {%- for review in featured_reviews -%}
+        {%- assign full_stars = review.rating | round -%}
+        <div class="knr-testimonial-slider__slide" data-index="{{ forloop.index0 }}" role="group" aria-label="Témoignage {{ forloop.index }} sur {{ total_featured }}">
+          <div class="knr-testimonial-slider__top">
+            <div class="knr-testimonial-slider__stars" aria-label="{{ full_stars }} sur 5">
+              {%- for i in (1..5) -%}
+                <span class="knr-testimonial-slider__star{% if i <= full_stars %} knr-testimonial-slider__star--filled{% else %} knr-testimonial-slider__star--empty{% endif %}" aria-hidden="true">{% if i <= full_stars %}★{% else %}☆{% endif %}</span>
+              {%- endfor -%}
+            </div>
+            {%- if review.author != blank -%}
+              <span class="knr-testimonial-slider__author">{{ review.author }}</span>
+            {%- endif -%}
+          </div>
+          {%- if review.body != blank -%}
+            <div class="knr-testimonial-slider__body">{{ review.body }}</div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="knr-testimonial-slider__nav{% if total_featured <= 1 %} knr-testimonial-slider__nav--hidden{% endif %}">
+    <button type="button" class="knr-testimonial-slider__arrow knr-testimonial-slider__arrow--prev" data-slider-prev aria-label="Témoignage précédent">‹</button>
+    <button type="button" class="knr-testimonial-slider__arrow knr-testimonial-slider__arrow--next" data-slider-next aria-label="Témoignage suivant">›</button>
+  </div>
+</section>
+
+<script defer>
+(function() {
+  'use strict';
+  var section = document.getElementById('knr-testimonial-slider-{{ section_id }}');
+  if (!section) return;
+
+  var track = section.querySelector('.knr-testimonial-slider__track');
+  var slides = Array.from(section.querySelectorAll('.knr-testimonial-slider__slide'));
+  var prevBtn = section.querySelector('[data-slider-prev]');
+  var nextBtn = section.querySelector('[data-slider-next]');
+  var currentIndex = 0;
+  var totalSlides = parseInt(section.dataset.totalSlides) || 0;
+  var autoplayEnabled = section.dataset.autoplay === 'true';
+  var autoplaySpeed = (parseInt(section.dataset.autoplaySpeed) || 5) * 1000;
+  var autoplayTimer = null;
+  var isTransitioning = false;
+  var touchStartX = 0;
+  var touchEndX = 0;
+
+  function goToSlide(index) {
+    if (isTransitioning) return;
+    if (totalSlides === 0) return;
+    index = (index + totalSlides) % totalSlides;
+    if (index === currentIndex) return;
+    isTransitioning = true;
+    currentIndex = index;
+    track.style.transform = 'translateX(' + (-currentIndex * 100) + '%)';
+    setTimeout(function() { isTransitioning = false; }, 400);
+  }
+
+  function nextSlide() { goToSlide(currentIndex + 1); }
+  function prevSlide() { goToSlide(currentIndex - 1); }
+
+  function startAutoplay() {
+    if (!autoplayEnabled || totalSlides <= 1) return;
+    stopAutoplay();
+    autoplayTimer = setInterval(nextSlide, autoplaySpeed);
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; }
+  }
+
+  function handleManualInteraction() { stopAutoplay(); startAutoplay(); }
+
+  if (nextBtn) nextBtn.addEventListener('click', function() { nextSlide(); handleManualInteraction(); });
+  if (prevBtn) prevBtn.addEventListener('click', function() { prevSlide(); handleManualInteraction(); });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight') { nextSlide(); handleManualInteraction(); }
+    else if (e.key === 'ArrowLeft') { prevSlide(); handleManualInteraction(); }
+  });
+
+  track.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  track.addEventListener('touchend', function(e) {
+    touchEndX = e.changedTouches[0].screenX;
+    var diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) nextSlide(); else prevSlide();
+      handleManualInteraction();
+    }
+  }, { passive: true });
+
+  startAutoplay();
+  if (totalSlides <= 1) stopAutoplay();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "KNR Testimonial Slider",
+  "class": "knr-testimonial-slider-section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#F9F8F5"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Stars & author color",
+      "default": "#B5A282"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable autoplay",
+      "default": false
+    },
+    {
+      "type": "number",
+      "id": "autoplay_speed",
+      "label": "Autoplay speed (seconds)",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "quote_size",
+      "label": "Quote font size (desktop)",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "quote_size_mobile",
+      "label": "Quote font size (mobile)",
+      "min": 14,
+      "max": 36,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Testimonial Slider",
+      "settings": {
+        "bg_color": "#F9F8F5",
+        "text_color": "#1a1a1a",
+        "star_color": "#B5A282",
+        "autoplay": false,
+        "autoplay_speed": 5,
+        "quote_size": 30,
+        "quote_size_mobile": 20
+      }
+    }
+  ]
+}
+{% endschema %}

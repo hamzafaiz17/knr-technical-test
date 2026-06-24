@@ -1,0 +1,360 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "knr_reinsurance_jxe9me": {
+      "type": "knr-reinsurance",
+      "blocks": {
+        "item_JLBptG": {
+          "type": "item",
+          "settings": {
+            "title": "LIVRAISON OFFERTE",
+            "description": "Livraison offerte dès 60 € d'achat en France métropolitaine."
+          }
+        },
+        "item_G4UbXw": {
+          "type": "item",
+          "settings": {
+            "title": "RETOURS GRATUITS",
+            "description": "Retours acceptés jusqu'à 30 jours après réception."
+          }
+        },
+        "item_CgiB47": {
+          "type": "item",
+          "settings": {
+            "title": "PAIEMENT SÉCURISÉ",
+            "description": "Paiement 100 % sécurisé par carte bancaire, PayPal ou virement."
+          }
+        },
+        "item_gnUNdF": {
+          "type": "item",
+          "settings": {
+            "title": "SERVICE CLIENT",
+            "description": "Du lundi au vendredi de 9h à 18h par email et téléphone."
+          }
+        }
+      },
+      "block_order": [
+        "item_JLBptG",
+        "item_G4UbXw",
+        "item_CgiB47",
+        "item_gnUNdF"
+      ],
+      "name": "KNR Reinsurance",
+      "settings": {
+        "desktop_padding": 80,
+        "mobile_padding": 40,
+        "items_gap": 80,
+        "section_bg": "#dcd5c3",
+        "title_color": "#000000",
+        "desc_color": "#000000",
+        "border_color": "#dcd5c3",
+        "title_size": 14,
+        "title_weight": "400",
+        "title_spacing": -2,
+        "desc_size": 12,
+        "desc_line": 20,
+        "enable_slider": true,
+        "enable_slider_tablet": false,
+        "slides_per_view": 1,
+        "autoplay_speed": 4000,
+        "enable_autoplay": false,
+        "show_pagination": true,
+        "dot_active": "#000000",
+        "dot_inactive": "#b5a282",
+        "show_arrows": false,
+        "desktop_columns": "4",
+        "tablet_columns": "2",
+        "mobile_columns": "1",
+        "content_align": "center",
+        "css_class": "",
+        "container_width": "full-width",
+        "enable_animation": false
+      }
+    },
+    "footer_m9NzUG": {
+      "type": "footer",
+      "blocks": {
+        "group_H6VpwJ": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 6,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_LWt8Pz": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Join our email list</h2>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h4",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_f9CFLH": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Get exclusive deals and early access to new products.</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_LWt8Pz",
+            "text_f9CFLH"
+          ]
+        },
+        "email_signup_crihX7": {
+          "type": "email-signup",
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "heading": "",
+            "heading_text_color": "",
+            "heading_preset": "h3",
+            "border_style": "all",
+            "input_style": "custom",
+            "border_width": 1,
+            "border_radius": 100,
+            "input_background_color": "{{ settings.color_palette.background }}",
+            "input_text_color": "{{ settings.color_palette.color1 }}",
+            "input_border_color": "{{ settings.color_palette.color2 }}",
+            "input_type_preset": "paragraph",
+            "style_class": "button-unstyled",
+            "custom_button_background": "{{ settings.color_palette.foreground }}",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "link_text_color": "",
+            "display_type": "arrow",
+            "label": "Sign up",
+            "integrated_button": true,
+            "button_type_preset": "paragraph",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "group_H6VpwJ",
+        "email_signup_crihX7"
+      ],
+      "disabled": true,
+      "name": "t:names.footer",
+      "settings": {
+        "section_width": "page-width",
+        "gap": 20,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 30,
+        "padding-block-end": 30
+      }
+    },
+    "knr_footer_frpw8h": {
+      "type": "knr-footer",
+      "name": "KNR Footer",
+      "settings": {
+        "show_section": true,
+        "desktop_padding_top": 80,
+        "desktop_padding_bottom": 40,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "footer_bg": "#f9f8f5",
+        "heading_color": "#000000",
+        "text_color": "#000000",
+        "link_color": "#000000",
+        "link_hover": "#b5a282",
+        "border_color": "#dcd5c3",
+        "social_color": "#000000",
+        "heading_size": 12,
+        "heading_weight": "400",
+        "link_size": 12,
+        "desc_size": 12,
+        "desc_line_height": 20,
+        "menu_1": "d-couvrir",
+        "menu_1_title": "DÉCOUVRIR",
+        "menu_2": "service-client",
+        "menu_2_title": "SERVICE CLIENT",
+        "menu_3": "l-gal-transparence",
+        "menu_3_title": "LÉGAL & TRANSPARENCE",
+        "brand_title": "À propos de Maison Célestine",
+        "brand_description": "Maison Célestine est une marque de soins anti-âge haut de gamme formulée autour d'actifs rares et certifiés biologiques, guidée par une expertise médicale et un rituel simple, précis et efficace.",
+        "show_brand": true,
+        "cert_text": "Certifié COSMOS ORGANIC par ECOCERT Greenlife",
+        "cert_button_text": "Voir le certificat",
+        "cert_button_url": "",
+        "cert_badge": "shopify://shop_images/Calque_1.png",
+        "show_cert": true,
+        "logo_type": "image",
+        "logo_image": "shopify://shop_images/Footer_Logo_1.svg",
+        "logo_width": 400,
+        "logo_text": "",
+        "logo_font_size": 28,
+        "show_logo": true,
+        "show_selectors": true,
+        "default_country": "France (FR)",
+        "country_options": "France (FR),",
+        "default_language": "Français",
+        "language_options": "Français",
+        "selector_font_family": "Inter",
+        "selector_font_weight": "400",
+        "selector_font_size": 12,
+        "selector_line_height": 20,
+        "selector_letter_spacing": 0,
+        "selector_gap": 4,
+        "facebook_url": "#",
+        "instagram_url": "#",
+        "tiktok_url": "#",
+        "linkedin_url": "#",
+        "show_social": true,
+        "copyright_text": "© 2026 Maison Célestine. Tous droits réservés.",
+        "show_copyright": true,
+        "css_class": "",
+        "container_width": "full-width",
+        "enable_animation": false
+      }
+    },
+    "footer_utilities_jLGE8U": {
+      "type": "footer-utilities",
+      "blocks": {
+        "footer_copyright_jweRK8": {
+          "type": "footer-copyright",
+          "settings": {
+            "show_powered_by": true,
+            "text_color": "",
+            "font_size": "0.75rem",
+            "case": "none"
+          },
+          "blocks": {}
+        },
+        "footer_policy_list_VCdnpa": {
+          "type": "footer-policy-list",
+          "settings": {
+            "text_color": "",
+            "font_size": "0.75rem",
+            "case": "none"
+          },
+          "blocks": {}
+        },
+        "social_links_Ew63Kq": {
+          "type": "social-links",
+          "settings": {
+            "icon_color": "",
+            "facebook_url": "https://www.facebook.com/",
+            "instagram_url": "https://www.instagram.com/",
+            "youtube_url": "https://www.youtube.com/",
+            "tiktok_url": "https://www.tiktok.com/",
+            "twitter_url": "https://x.com/",
+            "threads_url": "",
+            "linkedin_url": "",
+            "bluesky_url": "",
+            "snapchat_url": "",
+            "pinterest_url": "",
+            "tumblr_url": "",
+            "vimeo_url": "",
+            "custom_url": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "footer_copyright_jweRK8",
+        "footer_policy_list_VCdnpa",
+        "social_links_Ew63Kq"
+      ],
+      "disabled": true,
+      "name": "t:names.utilities",
+      "settings": {
+        "section_width": "page-width",
+        "gap": 24,
+        "background_color": "{{ settings.color_palette.background }}",
+        "divider_thickness": 1,
+        "divider_color": "{{ settings.color_palette.color2 }}",
+        "padding-block-start": 20,
+        "padding-block-end": 48
+      }
+    }
+  },
+  "order": [
+    "knr_reinsurance_jxe9me",
+    "footer_m9NzUG",
+    "knr_footer_frpw8h",
+    "footer_utilities_jLGE8U"
+  ]
+}

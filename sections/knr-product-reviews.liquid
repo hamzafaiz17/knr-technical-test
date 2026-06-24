@@ -1,0 +1,1468 @@
+{%- liquid
+  assign section_id = section.id
+  assign heading = section.settings.heading
+  assign reviews_per_page = section.settings.reviews_per_page | default: 3
+  assign reviews = product.metafields.custom.reviews.value
+  if reviews == blank
+    assign reviews = product.metafields.custom.reviews
+  endif
+  assign total_review_count = reviews | size
+
+  assign sum_ratings = 0
+  assign count_5 = 0
+  assign count_4 = 0
+  assign count_3 = 0
+  assign count_2 = 0
+  assign count_1 = 0
+
+  for review in reviews
+    assign r = review.rating | default: 0
+    assign sum_ratings = sum_ratings | plus: r
+    if r == 5
+      assign count_5 = count_5 | plus: 1
+    elsif r == 4
+      assign count_4 = count_4 | plus: 1
+    elsif r == 3
+      assign count_3 = count_3 | plus: 1
+    elsif r == 2
+      assign count_2 = count_2 | plus: 1
+    elsif r == 1
+      assign count_1 = count_1 | plus: 1
+    endif
+  endfor
+
+  if total_review_count > 0
+    assign average_rating = sum_ratings | times: 1.0 | divided_by: total_review_count | round: 1
+    assign avg_stars = average_rating | round
+    assign pct_5 = count_5 | times: 100.0 | divided_by: total_review_count | round
+    assign pct_4 = count_4 | times: 100.0 | divided_by: total_review_count | round
+    assign pct_3 = count_3 | times: 100.0 | divided_by: total_review_count | round
+    assign pct_2 = count_2 | times: 100.0 | divided_by: total_review_count | round
+    assign pct_1 = count_1 | times: 100.0 | divided_by: total_review_count | round
+  else
+    assign average_rating = 0
+    assign avg_stars = 0
+    assign pct_5 = 0
+    assign pct_4 = 0
+    assign pct_3 = 0
+    assign pct_2 = 0
+    assign pct_1 = 0
+  endif
+-%}
+
+{%- style -%}
+  .knr-reviews--{{ section_id }} {
+    font-family: 'Inter', sans-serif;
+    color: #000;
+    background: #fff;
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .knr-reviews--{{ section_id }} *,
+  .knr-reviews--{{ section_id }} *::before,
+  .knr-reviews--{{ section_id }} *::after {
+    box-sizing: border-box;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__heading {
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin: 0 0 32px;
+    line-height: 1.3;
+    text-align: {{ section.settings.heading_alignment }};
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__heading-wrap {
+    max-width: 400px;
+    {% if section.settings.heading_alignment == 'center' %}margin: 0 auto;{% endif %}
+    {% if section.settings.heading_alignment == 'right' %}margin-left: auto;{% endif %}
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    margin-bottom: 32px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__average {
+    text-align: left;
+    min-width: 180px;
+    align-self: flex-start;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__average-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 2px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__average-stars {
+    font-size: {{ section.settings.avg_rating_font_size | plus: 2 }}px;
+    line-height: {{ section.settings.avg_rating_font_size | plus: 6 }}px;
+    color: #B5A282;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__average-stars .knr-reviews__star--empty {
+    color: #B5A282;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__average-number {
+    font-size: {{ section.settings.avg_rating_font_size }}px;
+    font-weight: 400;
+    line-height: {{ section.settings.avg_rating_font_size | plus: 4 }}px;
+    letter-spacing: -0.02em;
+    vertical-align: middle;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__average-label {
+    font-size: {{ section.settings.avg_rating_font_size }}px;
+    font-weight: 400;
+    line-height: {{ section.settings.avg_rating_font_size | plus: 4 }}px;
+    letter-spacing: -0.02em;
+    color: #000;
+    vertical-align: middle;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__distribution {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 280px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__dist-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 30px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__dist-stars {
+    font-size: {{ section.settings.avg_rating_font_size | plus: 2 }}px;
+    line-height: {{ section.settings.avg_rating_font_size | plus: 6 }}px;
+    color: #B5A282;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__dist-stars .knr-reviews__star--filled {
+    color: #B5A282;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__bar-track {
+    height: {{ section.settings.bar_height }}px;
+    background: #F9F8F5;
+    border-radius: {{ section.settings.bar_border_radius }}px;
+    overflow: hidden;
+    max-width: 200px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__bar-fill {
+    height: 100%;
+    background: #DCD5C3;
+    border-radius: {{ section.settings.bar_border_radius }}px;
+    transition: width 0.3s ease;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__dist-count {
+    font-size: {{ section.settings.avg_rating_font_size }}px;
+    font-weight: 400;
+    line-height: {{ section.settings.avg_rating_font_size | plus: 4 }}px;
+    letter-spacing: -0.02em;
+    text-align: right;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 180px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    text-decoration: none;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__btn--primary {
+    background: #000;
+    color: #fff;
+    border: 1px solid #000;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__btn--primary:hover {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__btn--secondary {
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__btn--secondary:hover {
+    background: #000;
+    color: #fff;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__btn--outline {
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    font-size: {{ section.settings.filter_font_size }}px;
+    font-weight: {{ section.settings.filter_font_weight }};
+    line-height: {{ section.settings.filter_line_height }}px;
+    letter-spacing: -0.02em;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-icon {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-bar {
+    display: block;
+    background: currentColor;
+    border-radius: 1px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-bar--top {
+    width: 16px;
+    height: 1px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-bar--mid {
+    width: 13px;
+    height: 1px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-bar--bot {
+    width: 10px;
+    height: 1px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-count {
+    margin-left: 4px;
+    color: #666;
+    font-size: {{ section.settings.filter_font_size }}px;
+    font-weight: {{ section.settings.filter_font_weight }};
+    line-height: {{ section.settings.filter_line_height }}px;
+    letter-spacing: -0.02em;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 100;
+    min-width: 240px;
+    background: #fff;
+    border: 1px solid #E5E5E5;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 16px;
+    margin-top: 4px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-dropdown.is-open {
+    display: block;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: {{ section.settings.filter_font_size }}px;
+    font-weight: {{ section.settings.filter_font_weight }};
+    line-height: {{ section.settings.filter_line_height }}px;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-option input[type="radio"],
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-option input[type="checkbox"] {
+    margin: 0;
+    accent-color: #000;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-divider {
+    height: 1px;
+    background: #E5E5E5;
+    border: 0;
+    margin: 12px 0;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__filter-actions .knr-reviews__btn {
+    flex: 1;
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-hidden {
+    display: none !important;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__divider {
+    height: 1px;
+    background: #E5E5E5;
+    border: 0;
+    margin: 0 0 24px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__empty {
+    text-align: center;
+    padding: 40px 0;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__load-more {
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__load-more-btn {
+    width: 250px;
+    height: 48px;
+    padding: 0 24px;
+    gap: 10px;
+    border: 1px solid #000;
+    border-radius: 2px;
+    background: transparent;
+    color: #000;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 21px;
+    letter-spacing: -0.02em;
+    vertical-align: middle;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    text-decoration: none;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__load-more-btn:hover {
+    background: #000;
+    color: #fff;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__load-more-btn--hidden {
+    display: none;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-review-card {
+    padding: 16px 0;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-review-card + .knr-review-card {
+    border-top: 1px solid #E5E5E5;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-review-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-review-card__stars {
+    font-size: {{ section.settings.avg_rating_font_size | plus: 2 }}px;
+    line-height: {{ section.settings.avg_rating_font_size | plus: 6 }}px;
+    color: #B5A282;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-review-card__star--filled {
+    color: #B5A282;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-review-card__star--empty {
+    color: #B5A282;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-review-card__date {
+    font-size: {{ section.settings.card_date_font_size }}px;
+    font-weight: 400;
+    line-height: {{ section.settings.card_date_font_size | plus: 4 }}px;
+    letter-spacing: -0.02em;
+    color: #000;
+    vertical-align: middle;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-review-card__author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: {{ section.settings.card_author_font_size }}px;
+    font-weight: 400;
+    line-height: {{ section.settings.card_line_height }}px;
+    letter-spacing: -0.02em;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-review-card__verified {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 17px;
+    font-size: 7px;
+    font-weight: 400;
+    letter-spacing: normal;
+    color: #000;
+    padding: 5px 4px 4px 4px;
+    border: {{ section.settings.badge_border_width }}px solid #000000;
+    line-height: 1;
+    border-radius: {{ section.settings.badge_border_radius }}px;
+    gap: 10px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-review-card__usage-note {
+    font-size: {{ section.settings.card_body_font_size }}px;
+    font-weight: 400;
+    line-height: {{ section.settings.card_line_height }}px;
+    letter-spacing: -0.02em;
+    color: #000;
+    margin: 0 0 4px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-review-card__body {
+    font-size: {{ section.settings.card_body_font_size }}px;
+    font-weight: 400;
+    line-height: {{ section.settings.card_line_height }}px;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: #000;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__modal-overlay.is-open {
+    display: flex;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__modal {
+    background: #fff;
+    max-width: 520px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px 32px 32px;
+    position: relative;
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 1px solid #E5E5E5;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #000;
+    padding: 0;
+    line-height: 1;
+    transition: background-color 0.2s ease;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__modal-close:hover {
+    background: #f5f5f5;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 24px;
+    color: #000;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__form-group {
+    margin-bottom: 16px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #000;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__form-label .knr-reviews__required {
+    color: #c00;
+    margin-left: 2px;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__form-input {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    background: #fff;
+    color: #000;
+    box-sizing: border-box;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__form-input:focus {
+    outline: none;
+    border-color: #000;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__form-textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__form-select {
+    appearance: auto;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__form-error {
+    font-size: 12px;
+    color: #c00;
+    margin-top: 4px;
+    display: none;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__form-error.is-visible {
+    display: block;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__form-submit {
+    width: 100%;
+    margin-top: 8px;
+    height: 48px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__thank-you {
+    text-align: center;
+    padding: 32px 0;
+  }
+
+  .knr-reviews--{{ section_id }} .knr-reviews__thank-you p {
+    font-size: 16px;
+    margin: 0 0 16px;
+  }
+
+  @media (max-width: 767px) {
+    .knr-reviews--{{ section_id }} {
+      padding: 0 24px;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__heading {
+      font-size: 24px;
+      margin-bottom: 24px;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__heading-wrap {
+      max-width: 320px;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__header {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__average {
+      min-width: 0;
+      text-align: center;
+      align-self:center;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__average-row {
+      justify-content: center;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__distribution {
+      align-items: center;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__dist-row {
+      grid-template-columns: 70px 1fr 24px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__actions {
+      min-width: 0;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__btn {
+      width: 100%;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__filter {
+      justify-content: left;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-review-card {
+      padding: 12px 0;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-review-card__stars {
+      font-size: 11px;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-review-card__date {
+      font-size: 9px;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-review-card__author {
+      font-size: 11px;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-review-card__usage-note {
+      font-size: 11px;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-review-card__body {
+      font-size: 11px;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__load-more-btn {
+      width: 100%;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__modal-overlay {
+      padding: 10px;
+      align-items: flex-end;
+    }
+
+    .knr-reviews--{{ section_id }} .knr-reviews__modal {
+      max-width: 100%;
+      max-height: 85vh;
+      padding: 32px 20px 20px;
+      border-radius: 4px 4px 0 0;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="knr-reviews-{{ section_id }}"
+  class="knr-reviews knr-reviews--{{ section_id }}"
+  data-reviews-per-page="{{ reviews_per_page }}"
+  aria-label="{{ heading | escape }}"
+>
+  <div class="knr-reviews__heading-wrap">
+    <h2 class="knr-reviews__heading">{{ heading }}</h2>
+  </div>
+
+  <div class="knr-reviews__header">
+    <div class="knr-reviews__average">
+      <div class="knr-reviews__average-row">
+        <div class="knr-reviews__average-stars" aria-label="{{ average_rating }} sur 5">
+          {%- for i in (1..5) -%}
+            <span class="knr-reviews__star{% if i <= avg_stars %} knr-reviews__star--filled{% else %} knr-reviews__star--empty{% endif %}" aria-hidden="true">{% if i <= avg_stars %}★{% else %}☆{% endif %}</span>
+          {%- endfor -%}
+        </div>
+        <span class="knr-reviews__average-number">{{ average_rating }} sur 5</span>
+      </div>
+      <div class="knr-reviews__average-label">Basé sur {{ total_review_count }} avis</div>
+    </div>
+
+    <div class="knr-reviews__distribution" role="list" aria-label="Distribution des notes">
+      {%- assign levels = "5,4,3,2,1" | split: "," -%}
+      {%- for level in levels -%}
+        {%- assign star_val = level | plus: 0 -%}
+        {%- if star_val == 5 -%}{%- assign c = count_5 -%}{%- assign p = pct_5 -%}
+        {%- elsif star_val == 4 -%}{%- assign c = count_4 -%}{%- assign p = pct_4 -%}
+        {%- elsif star_val == 3 -%}{%- assign c = count_3 -%}{%- assign p = pct_3 -%}
+        {%- elsif star_val == 2 -%}{%- assign c = count_2 -%}{%- assign p = pct_2 -%}
+        {%- elsif star_val == 1 -%}{%- assign c = count_1 -%}{%- assign p = pct_1 -%}
+        {%- endif -%}
+        <div class="knr-reviews__dist-row" role="listitem">
+          <span class="knr-reviews__dist-stars" aria-hidden="true">
+            {%- for i in (1..5) -%}
+              <span class="knr-reviews__star{% if i <= star_val %} knr-reviews__star--filled{% else %} knr-reviews__star--empty{% endif %}">{% if i <= star_val %}★{% else %}☆{% endif %}</span>
+            {%- endfor -%}
+          </span>
+          <div class="knr-reviews__bar-track" aria-hidden="true">
+            <div class="knr-reviews__bar-fill" style="width: {{ p }}%"></div>
+          </div>
+          <span class="knr-reviews__dist-count">{{ c }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="knr-reviews__actions">
+      {%- if section.settings.write_review_link != blank -%}
+        <a href="{{ section.settings.write_review_link }}" class="knr-reviews__btn knr-reviews__btn--primary" role="button">
+          Écrire un avis
+        </a>
+      {%- else -%}
+        <button type="button" class="knr-reviews__btn knr-reviews__btn--primary knr-reviews__write-btn" data-knr-open-modal="write" aria-haspopup="dialog">
+          Écrire un avis
+        </button>
+      {%- endif -%}
+      {%- if section.settings.ask_question_link != blank -%}
+        <a href="{{ section.settings.ask_question_link }}" class="knr-reviews__btn knr-reviews__btn--secondary" role="button">
+          Poser une question
+        </a>
+      {%- else -%}
+        <button type="button" class="knr-reviews__btn knr-reviews__btn--secondary knr-reviews__question-btn" data-knr-open-modal="question" aria-haspopup="dialog">
+          Poser une question
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="knr-reviews__filter">
+    <button type="button" class="knr-reviews__filter-toggle" data-knr-filter-toggle aria-expanded="false" aria-haspopup="true">
+      <span class="knr-reviews__filter-icon" aria-hidden="true">
+        <span class="knr-reviews__filter-bar knr-reviews__filter-bar--top"></span>
+        <span class="knr-reviews__filter-bar knr-reviews__filter-bar--mid"></span>
+        <span class="knr-reviews__filter-bar knr-reviews__filter-bar--bot"></span>
+      </span>
+      <span>Filtrer</span>
+      <span class="knr-reviews__filter-count" data-knr-filter-count></span>
+    </button>
+    <div class="knr-reviews__filter-dropdown" data-knr-filter-dropdown role="dialog" aria-label="Filtrer les avis">
+      <div class="knr-reviews__filter-options" data-knr-filter-rating-group>
+        <label class="knr-reviews__filter-option">
+          <input type="radio" name="filter-rating" value="all" checked data-knr-filter-rating>
+          Toutes les notes
+        </label>
+        <label class="knr-reviews__filter-option">
+          <input type="radio" name="filter-rating" value="5" data-knr-filter-rating>
+          5 étoiles
+        </label>
+        <label class="knr-reviews__filter-option">
+          <input type="radio" name="filter-rating" value="4" data-knr-filter-rating>
+          4 étoiles
+        </label>
+        <label class="knr-reviews__filter-option">
+          <input type="radio" name="filter-rating" value="3" data-knr-filter-rating>
+          3 étoiles
+        </label>
+        <label class="knr-reviews__filter-option">
+          <input type="radio" name="filter-rating" value="2" data-knr-filter-rating>
+          2 étoiles
+        </label>
+        <label class="knr-reviews__filter-option">
+          <input type="radio" name="filter-rating" value="1" data-knr-filter-rating>
+          1 étoile
+        </label>
+      </div>
+      <label class="knr-reviews__filter-option">
+        <input type="checkbox" data-knr-filter-verified>
+        Avis vérifiés uniquement
+      </label>
+      <hr class="knr-reviews__filter-divider" aria-hidden="true">
+      <div class="knr-reviews__filter-actions">
+        <button type="button" class="knr-reviews__btn knr-reviews__btn--outline" data-knr-filter-reset>Réinitialiser</button>
+        <button type="button" class="knr-reviews__btn knr-reviews__btn--primary" data-knr-filter-apply>Appliquer</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="knr-reviews__divider" aria-hidden="true">
+
+  <div class="knr-reviews__list" data-knr-reviews-list>
+    {%- if total_review_count > 0 -%}
+      {%- for review in reviews -%}
+        {%- render 'knr-review-card', rating: review.rating, author: review.author, verified: review.verified, usage_note: review.usage_note, body: review.body, date: review.date -%}
+      {%- endfor -%}
+    {%- else -%}
+      <div class="knr-reviews__empty" role="status">
+        <p>Aucun avis pour le moment. Soyez le premier à donner votre avis!</p>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if total_review_count > reviews_per_page -%}
+    <div class="knr-reviews__load-more">
+      <button type="button" class="knr-reviews__btn knr-reviews__btn--outline knr-reviews__load-more-btn" data-knr-load-more>
+        Charger plus
+      </button>
+    </div>
+  {%- endif -%}
+
+  <div class="knr-reviews__modal-overlay" data-knr-modal="write" role="dialog" aria-modal="true" aria-labelledby="knr-modal-write-title-{{ section_id }}">
+    <div class="knr-reviews__modal">
+      <button type="button" class="knr-reviews__modal-close" data-knr-close-modal aria-label="Fermer">✕</button>
+      <h3 class="knr-reviews__modal-title" id="knr-modal-write-title-{{ section_id }}">Écrire un avis</h3>
+      <form class="knr-reviews__form" data-knr-form="write" novalidate>
+        <div class="knr-reviews__form-group">
+          <label class="knr-reviews__form-label" for="knr-write-name-{{ section_id }}">
+            Nom<span class="knr-reviews__required">*</span>
+          </label>
+          <input class="knr-reviews__form-input" type="text" id="knr-write-name-{{ section_id }}" name="name" required autocomplete="name">
+          <div class="knr-reviews__form-error" data-knr-error="name">Ce champ est requis.</div>
+        </div>
+        <div class="knr-reviews__form-group">
+          <label class="knr-reviews__form-label" for="knr-write-rating-{{ section_id }}">
+            Note<span class="knr-reviews__required">*</span>
+          </label>
+          <select class="knr-reviews__form-input knr-reviews__form-select" id="knr-write-rating-{{ section_id }}" name="rating" required>
+            <option value="">Sélectionner une note</option>
+            <option value="5">5 ★★★★★</option>
+            <option value="4">4 ★★★★</option>
+            <option value="3">3 ★★★</option>
+            <option value="2">2 ★★</option>
+            <option value="1">1 ★</option>
+          </select>
+          <div class="knr-reviews__form-error" data-knr-error="rating">Veuillez sélectionner une note.</div>
+        </div>
+        <div class="knr-reviews__form-group">
+          <label class="knr-reviews__form-label" for="knr-write-usage-{{ section_id }}">Conseil d'utilisation</label>
+          <input class="knr-reviews__form-input" type="text" id="knr-write-usage-{{ section_id }}" name="usage_note">
+        </div>
+        <div class="knr-reviews__form-group">
+          <label class="knr-reviews__form-label" for="knr-write-body-{{ section_id }}">
+            Votre avis<span class="knr-reviews__required">*</span>
+          </label>
+          <textarea class="knr-reviews__form-input knr-reviews__form-textarea" id="knr-write-body-{{ section_id }}" name="body" required></textarea>
+          <div class="knr-reviews__form-error" data-knr-error="body">Ce champ est requis.</div>
+        </div>
+        <button type="submit" class="knr-reviews__btn knr-reviews__btn--primary knr-reviews__form-submit">Publier mon avis</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="knr-reviews__modal-overlay" data-knr-modal="question" role="dialog" aria-modal="true" aria-labelledby="knr-modal-question-title-{{ section_id }}">
+    <div class="knr-reviews__modal">
+      <button type="button" class="knr-reviews__modal-close" data-knr-close-modal aria-label="Fermer">✕</button>
+      <h3 class="knr-reviews__modal-title" id="knr-modal-question-title-{{ section_id }}">Poser une question</h3>
+      <form class="knr-reviews__form" data-knr-form="question" novalidate>
+        <div class="knr-reviews__form-group">
+          <label class="knr-reviews__form-label" for="knr-question-name-{{ section_id }}">
+            Nom<span class="knr-reviews__required">*</span>
+          </label>
+          <input class="knr-reviews__form-input" type="text" id="knr-question-name-{{ section_id }}" name="name" required autocomplete="name">
+          <div class="knr-reviews__form-error" data-knr-error="name">Ce champ est requis.</div>
+        </div>
+        <div class="knr-reviews__form-group">
+          <label class="knr-reviews__form-label" for="knr-question-body-{{ section_id }}">
+            Votre question<span class="knr-reviews__required">*</span>
+          </label>
+          <textarea class="knr-reviews__form-input knr-reviews__form-textarea" id="knr-question-body-{{ section_id }}" name="question" required></textarea>
+          <div class="knr-reviews__form-error" data-knr-error="question">Ce champ est requis.</div>
+        </div>
+        <button type="submit" class="knr-reviews__btn knr-reviews__btn--primary knr-reviews__form-submit">Envoyer</button>
+      </form>
+      <div class="knr-reviews__thank-you" style="display:none;">
+        <p>Merci pour votre question! Nous vous répondrons dans les plus brefs délais.</p>
+        <button type="button" class="knr-reviews__btn knr-reviews__btn--primary" data-knr-close-modal>Fermer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script defer>
+(function() {
+  'use strict';
+
+  var section = document.getElementById('knr-reviews-{{ section_id }}');
+  if (!section) return;
+
+  var perPage = parseInt(section.dataset.reviewsPerPage) || 3;
+  var listEl = section.querySelector('[data-knr-reviews-list]');
+  var loadMoreBtn = section.querySelector('[data-knr-load-more]');
+  var reviewCards = listEl ? Array.from(listEl.querySelectorAll('.knr-review-card')) : [];
+  var writeBtn = section.querySelector('[data-knr-open-modal="write"]');
+  var questionBtn = section.querySelector('[data-knr-open-modal="question"]');
+  var modals = {
+    write: section.querySelector('[data-knr-modal="write"]'),
+    question: section.querySelector('[data-knr-modal="question"]')
+  };
+
+  var visibleCount = perPage;
+
+  /* ---- Modal functions ---- */
+
+  function openModal(type) {
+    var overlay = modals[type];
+    if (!overlay) return;
+    overlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(type) {
+    var overlay = modals[type];
+    if (!overlay) return;
+    overlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+    var form = overlay.querySelector('[data-knr-form]');
+    if (form) form.reset();
+    var errors = overlay.querySelectorAll('[data-knr-error]');
+    errors.forEach(function(el) { el.classList.remove('is-visible'); });
+    var thankYou = overlay.querySelector('.knr-reviews__thank-you');
+    if (thankYou) thankYou.style.display = 'none';
+    var f = overlay.querySelector('[data-knr-form]');
+    if (f) f.style.display = '';
+  }
+
+  function closeAllModals() {
+    Object.keys(modals).forEach(closeModal);
+  }
+
+  if (writeBtn) {
+    writeBtn.addEventListener('click', function() { openModal('write'); });
+  }
+
+  if (questionBtn) {
+    questionBtn.addEventListener('click', function() { openModal('question'); });
+  }
+
+  section.addEventListener('click', function(e) {
+    var closeBtn = e.target.closest('[data-knr-close-modal]');
+    if (closeBtn) {
+      closeAllModals();
+    }
+  });
+
+  Object.keys(modals).forEach(function(type) {
+    var overlay = modals[type];
+    if (!overlay) return;
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) {
+        closeModal(type);
+      }
+    });
+  });
+
+  /* ---- Load more ---- */
+
+  function getVisibleCards() {
+    return reviewCards.filter(function(c) { return !c.classList.contains('knr-hidden'); });
+  }
+
+  function updateLoadMore() {
+    var visible = getVisibleCards();
+    reviewCards.forEach(function(card) {
+      if (card.classList.contains('knr-hidden')) {
+        card.style.display = 'none';
+        return;
+      }
+      var idx = visible.indexOf(card);
+      card.style.display = idx < visibleCount ? '' : 'none';
+    });
+    if (loadMoreBtn) {
+      var remaining = visible.length - visibleCount;
+      if (remaining <= 0) {
+        loadMoreBtn.classList.add('knr-reviews__load-more-btn--hidden');
+      } else {
+        loadMoreBtn.classList.remove('knr-reviews__load-more-btn--hidden');
+      }
+    }
+  }
+
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', function() {
+      visibleCount += perPage;
+      updateLoadMore();
+    });
+  }
+
+  updateLoadMore();
+
+  /* ---- Filter ---- */
+
+  var filterToggle = section.querySelector('[data-knr-filter-toggle]');
+  var filterDropdown = section.querySelector('[data-knr-filter-dropdown]');
+  var filterVerified = section.querySelector('[data-knr-filter-verified]');
+  var filterApply = section.querySelector('[data-knr-filter-apply]');
+  var filterReset = section.querySelector('[data-knr-filter-reset]');
+  var filterCount = section.querySelector('[data-knr-filter-count]');
+
+  if (filterToggle && filterDropdown) {
+    function toggleDropdown(force) {
+      var isOpen;
+      if (force === undefined) {
+        filterDropdown.classList.toggle('is-open');
+      } else {
+        filterDropdown.classList.toggle('is-open', force);
+      }
+      isOpen = filterDropdown.classList.contains('is-open');
+      filterToggle.setAttribute('aria-expanded', isOpen);
+    }
+
+    function closeDropdown() {
+      toggleDropdown(false);
+    }
+
+    function updateFilterCount() {
+      if (!filterCount) return;
+      var visible = getVisibleCards().length;
+      var total = reviewCards.length;
+      filterCount.textContent = visible < total ? ' (' + visible + ')' : '';
+    }
+
+    function applyFilter() {
+      var checkedRating = section.querySelector('[data-knr-filter-rating]:checked');
+      if (!checkedRating) return;
+      var selectedRating = checkedRating.value;
+      var verifiedOnly = filterVerified ? filterVerified.checked : false;
+
+      reviewCards.forEach(function(card) {
+        var match = true;
+
+        if (selectedRating !== 'all') {
+          var filledCount = card.querySelectorAll('.knr-review-card__star--filled').length;
+          if (filledCount !== parseInt(selectedRating)) {
+            match = false;
+          }
+        }
+
+        if (match && verifiedOnly) {
+          var badge = card.querySelector('.knr-review-card__verified');
+          if (!badge) {
+            match = false;
+          }
+        }
+
+        card.classList.toggle('knr-hidden', !match);
+      });
+
+      visibleCount = perPage;
+      updateLoadMore();
+      updateFilterCount();
+      closeDropdown();
+    }
+
+    function resetFilter() {
+      var allRadio = section.querySelector('[data-knr-filter-rating][value="all"]');
+      if (allRadio) allRadio.checked = true;
+      if (filterVerified) filterVerified.checked = false;
+      applyFilter();
+    }
+
+    filterToggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      toggleDropdown();
+    });
+
+    if (filterApply) {
+      filterApply.addEventListener('click', applyFilter);
+    }
+
+    if (filterReset) {
+      filterReset.addEventListener('click', resetFilter);
+    }
+
+    document.addEventListener('click', function(e) {
+      if (filterDropdown.classList.contains('is-open')) {
+        if (!filterDropdown.contains(e.target) && !filterToggle.contains(e.target)) {
+          closeDropdown();
+        }
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeAllModals();
+        closeDropdown();
+      }
+    });
+  }
+
+  /* ---- Write review form ---- */
+
+  var writeForm = section.querySelector('[data-knr-form="write"]');
+  if (writeForm) {
+    writeForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = writeForm.querySelector('[name="name"]');
+      var rating = writeForm.querySelector('[name="rating"]');
+      var body = writeForm.querySelector('[name="body"]');
+      var usageNote = writeForm.querySelector('[name="usage_note"]');
+      var valid = true;
+
+      var fields = [
+        { el: name, error: 'name' },
+        { el: rating, error: 'rating' },
+        { el: body, error: 'body' }
+      ];
+
+      fields.forEach(function(field) {
+        var errEl = writeForm.querySelector('[data-knr-error="' + field.error + '"]');
+        if (!field.el.value.trim()) {
+          valid = false;
+          if (errEl) errEl.classList.add('is-visible');
+        } else {
+          if (errEl) errEl.classList.remove('is-visible');
+        }
+      });
+
+      if (!valid) return;
+
+      var now = new Date();
+      var day = String(now.getDate()).padStart(2, '0');
+      var month = String(now.getMonth() + 1).padStart(2, '0');
+      var year = now.getFullYear();
+      var dateStr = day + '/' + month + '/' + year;
+
+      var card = document.createElement('div');
+      card.className = 'knr-review-card';
+      card.style.display = '';
+      var starsHtml = '';
+      var full = parseInt(rating.value) || 0;
+      for (var s = 1; s <= 5; s++) {
+        starsHtml += '<span class="knr-review-card__star' + (s <= full ? ' knr-review-card__star--filled' : ' knr-review-card__star--empty') + '" aria-hidden="true">' + (s <= full ? '★' : '☆') + '</span>';
+      }
+      card.innerHTML =
+        '<div class="knr-review-card__header">' +
+          '<div class="knr-review-card__stars" aria-label="' + full + ' sur 5">' + starsHtml + '</div>' +
+          '<span class="knr-review-card__date">' + dateStr + '</span>' +
+        '</div>' +
+        '<div class="knr-review-card__author">' +
+          '<span class="knr-review-card__author-name">' + escapeHtml(name.value.trim()) + '</span>' +
+          '<span class="knr-review-card__verified">VÉRIFIÉ</span>' +
+        '</div>' +
+        (usageNote.value.trim() ? '<p class="knr-review-card__usage-note">' + escapeHtml(usageNote.value.trim()) + '</p>' : '') +
+        '<p class="knr-review-card__body">' + escapeHtml(body.value.trim()) + '</p>';
+
+      if (listEl) {
+        var emptyState = listEl.querySelector('.knr-reviews__empty');
+        if (emptyState) emptyState.remove();
+        listEl.insertBefore(card, listEl.firstChild);
+        reviewCards = Array.from(listEl.querySelectorAll('.knr-review-card'));
+        visibleCount = reviewCards.length;
+        updateLoadMore();
+        var loadMoreContainer = section.querySelector('.knr-reviews__load-more');
+        if (loadMoreContainer) loadMoreContainer.remove();
+      }
+
+      closeModal('write');
+    });
+  }
+
+  /* ---- Question form ---- */
+
+  var questionForm = section.querySelector('[data-knr-form="question"]');
+  if (questionForm) {
+    questionForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = questionForm.querySelector('[name="name"]');
+      var question = questionForm.querySelector('[name="question"]');
+      var valid = true;
+
+      [
+        { el: name, error: 'name' },
+        { el: question, error: 'question' }
+      ].forEach(function(field) {
+        var errEl = questionForm.querySelector('[data-knr-error="' + field.error + '"]');
+        if (!field.el.value.trim()) {
+          valid = false;
+          if (errEl) errEl.classList.add('is-visible');
+        } else {
+          if (errEl) errEl.classList.remove('is-visible');
+        }
+      });
+
+      if (!valid) return;
+
+      questionForm.style.display = 'none';
+      var thankYou = section.querySelector('.knr-reviews__thank-you');
+      if (thankYou) thankYou.style.display = 'block';
+    });
+  }
+
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(str));
+    return div.innerHTML;
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "KNR Product Reviews",
+  "class": "knr-reviews-section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Avis clients"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Section max width",
+      "min": 600,
+      "max": 1200,
+      "step": 10,
+      "default": 720,
+      "unit": "px"
+    },
+    {
+      "type": "number",
+      "id": "reviews_per_page",
+      "label": "Reviews per page",
+      "default": 3
+    },
+    {
+      "type": "url",
+      "id": "write_review_link",
+      "label": "Write review link (optional)"
+    },
+    {
+      "type": "url",
+      "id": "ask_question_link",
+      "label": "Ask question link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Typography — Filter"
+    },
+    {
+      "type": "range",
+      "id": "filter_font_size",
+      "label": "Filter font size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "filter_font_weight",
+      "label": "Filter font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "filter_line_height",
+      "label": "Filter line height",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography — Review Card"
+    },
+    {
+      "type": "range",
+      "id": "card_date_font_size",
+      "label": "Date font size",
+      "min": 8,
+      "max": 14,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_author_font_size",
+      "label": "Author font size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_body_font_size",
+      "label": "Body / usage note font size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_line_height",
+      "label": "Card line height",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography — Average Rating"
+    },
+    {
+      "type": "range",
+      "id": "avg_rating_font_size",
+      "label": "Rating / label font size",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Progress Bar"
+    },
+    {
+      "type": "range",
+      "id": "bar_height",
+      "label": "Bar height",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "bar_border_radius",
+      "label": "Bar border radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Verified Badge"
+    },
+    {
+      "type": "range",
+      "id": "badge_border_radius",
+      "label": "Badge border radius",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "badge_border_width",
+      "label": "Badge border width",
+      "min": 0.5,
+      "max": 3,
+      "step": 0.5,
+      "default": 0.5,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Product Reviews",
+      "settings": {
+        "heading": "Avis clients",
+        "reviews_per_page": 3
+      }
+    }
+  ]
+}
+{% endschema %}

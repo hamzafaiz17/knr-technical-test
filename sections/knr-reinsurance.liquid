@@ -1,0 +1,628 @@
+{%- liquid
+  assign section_bg = section.settings.section_bg
+  assign title_color = section.settings.title_color
+  assign desc_color = section.settings.desc_color
+  assign desktop_padding = section.settings.desktop_padding
+  assign mobile_padding = section.settings.mobile_padding
+  assign items_gap = section.settings.items_gap
+  assign desktop_columns = section.settings.desktop_columns
+  assign tablet_columns = section.settings.tablet_columns
+  assign mobile_columns = section.settings.mobile_columns
+  assign content_align = section.settings.content_align
+
+  assign title_size = section.settings.title_size
+  assign title_weight = section.settings.title_weight
+  assign title_spacing = section.settings.title_spacing | divided_by: 100.0
+  assign desc_size = section.settings.desc_size
+  assign desc_line = section.settings.desc_line
+
+  assign enable_slider = section.settings.enable_slider
+  assign enable_slider_tablet = section.settings.enable_slider_tablet
+  assign slides_per_view = section.settings.slides_per_view
+  assign autoplay_speed = section.settings.autoplay_speed
+  assign enable_autoplay = section.settings.enable_autoplay
+  assign show_pagination = section.settings.show_pagination
+  assign dot_active = section.settings.dot_active
+  assign dot_inactive = section.settings.dot_inactive
+  assign show_arrows = section.settings.show_arrows
+
+  assign container_width = section.settings.container_width
+  assign css_class = section.settings.css_class
+  assign enable_animation = section.settings.enable_animation
+  assign border_color = section.settings.border_color
+
+  assign section_id = section.id
+  assign total_items = section.blocks.size
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section_id }} {
+    --knr-reinsurance-bg: {{ section_bg }};
+    --knr-reinsurance-title-color: {{ title_color }};
+    --knr-reinsurance-desc-color: {{ desc_color }};
+    --knr-reinsurance-padding-desktop: {{ desktop_padding }}px;
+    --knr-reinsurance-padding-mobile: {{ mobile_padding }}px;
+    --knr-reinsurance-gap: {{ items_gap }}px;
+    --knr-reinsurance-title-size: {{ title_size }}px;
+    --knr-reinsurance-title-weight: {{ title_weight }};
+    --knr-reinsurance-title-spacing: {{ title_spacing }}em;
+    --knr-reinsurance-desc-size: {{ desc_size }}px;
+    --knr-reinsurance-desc-line: {{ desc_line }}px;
+    --knr-reinsurance-align: {{ content_align }};
+    --knr-reinsurance-dot-active: {{ dot_active }};
+    --knr-reinsurance-dot-inactive: {{ dot_inactive }};
+    --knr-reinsurance-border: {{ border_color }};
+  }
+{%- endstyle -%}
+
+{%- capture item_block -%}
+  {%- for block in section.blocks -%}
+    <div class="knr-reinsurance__item" {{ block.shopify_attributes }}>
+      {%- if block.settings.icon != blank -%}
+        <div class="knr-reinsurance__icon">
+          <img
+            src="{{ block.settings.icon | image_url: width: 40 }}"
+            alt="{{ block.settings.title | escape }}"
+            loading="lazy"
+            width="40"
+            height="{{ 40 | divided_by: block.settings.icon.aspect_ratio | round }}"
+          >
+        </div>
+      {%- endif -%}
+      <p class="knr-reinsurance__title">{{ block.settings.title }}</p>
+      <p class="knr-reinsurance__desc">{{ block.settings.description }}</p>
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<section class="knr-reinsurance{% if css_class != blank %} {{ css_class }}{% endif %}{% if enable_animation %} knr-reinsurance--animated{% endif %}"{% if enable_slider %} data-knr-slider-active{% endif %}>
+  <!-- Desktop grid -->
+  <div class="knr-reinsurance__inner">
+    {{ item_block }}
+  </div>
+
+  <!-- Mobile slider -->
+  {%- if enable_slider -%}
+    <div class="knr-reinsurance-slider" data-knr-slider="{{ section_id }}">
+      <div class="knr-reinsurance-slider__track" data-knr-slider-track>
+        {%- for block in section.blocks -%}
+          <div class="knr-reinsurance-slider__slide" role="group" aria-label="{{ 'accessibility.slide' | t: number: forloop.index }}">
+            <div class="knr-reinsurance__item" {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != blank -%}
+                <div class="knr-reinsurance__icon">
+                  <img
+                    src="{{ block.settings.icon | image_url: width: 40 }}"
+                    alt="{{ block.settings.title | escape }}"
+                    loading="lazy"
+                    width="40"
+                    height="{{ 40 | divided_by: block.settings.icon.aspect_ratio | round }}"
+                  >
+                </div>
+              {%- endif -%}
+              <p class="knr-reinsurance__title">{{ block.settings.title }}</p>
+              <p class="knr-reinsurance__desc">{{ block.settings.description }}</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- if show_arrows -%}
+        <button class="knr-reinsurance__arrow knr-reinsurance__arrow--prev" data-knr-slider-prev aria-label="{{ 'accessibility.previous' | t }}">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="knr-reinsurance__arrow knr-reinsurance__arrow--next" data-knr-slider-next aria-label="{{ 'accessibility.next' | t }}">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      {%- endif -%}
+
+      {%- if show_pagination -%}
+        <div class="knr-reinsurance__pagination" data-knr-slider-dots>
+          {%- for block in section.blocks -%}
+            {%- if forloop.first == false -%}
+              <span class="knr-reinsurance__dot-divider"></span>
+            {%- endif -%}
+            <button
+              class="knr-reinsurance__dot{% if forloop.first %} knr-reinsurance__dot--active{% else %} knr-reinsurance__dot--inactive{% endif %}"
+              data-knr-slider-dot="{{ forloop.index0 }}"
+              aria-label="{{ 'accessibility.go_to_slide' | t: number: forloop.index }}"
+            ></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{%- if enable_slider -%}
+  <script>
+    (function() {
+      var slider = document.querySelector('[data-knr-slider="{{ section_id }}"]');
+      if (!slider) return;
+
+      var track = slider.querySelector('[data-knr-slider-track]');
+      var dots = slider.querySelectorAll('[data-knr-slider-dot]');
+      var prevBtn = slider.querySelector('[data-knr-slider-prev]');
+      var nextBtn = slider.querySelector('[data-knr-slider-next]');
+      var slides = track.children;
+      var currentIndex = 0;
+      var autoplayTimer = null;
+      var slidesPerView = {{ slides_per_view }};
+      var autoplaySpeed = {{ autoplay_speed }};
+      var enableAutoplay = {{ enable_autoplay | json }};
+      var totalSlides = slides.length;
+      var maxIndex = Math.max(0, totalSlides - slidesPerView);
+
+      function goTo(index) {
+        if (index < 0) index = maxIndex;
+        if (index > maxIndex) index = 0;
+        currentIndex = index;
+        var offset = -(100 / slidesPerView) * currentIndex;
+        track.style.transform = 'translateX(' + offset + '%)';
+
+        dots.forEach(function(dot, i) {
+          if (i === currentIndex) {
+            dot.classList.add('knr-reinsurance__dot--active');
+            dot.classList.remove('knr-reinsurance__dot--inactive');
+          } else {
+            dot.classList.remove('knr-reinsurance__dot--active');
+            dot.classList.add('knr-reinsurance__dot--inactive');
+          }
+        });
+      }
+
+      function startAutoplay() {
+        if (!enableAutoplay) return;
+        stopAutoplay();
+        autoplayTimer = setInterval(function() {
+          goTo(currentIndex + 1);
+        }, autoplaySpeed);
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) {
+          clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function() {
+          stopAutoplay();
+          goTo(currentIndex - 1);
+          startAutoplay();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function() {
+          stopAutoplay();
+          goTo(currentIndex + 1);
+          startAutoplay();
+        });
+      }
+
+      dots.forEach(function(dot) {
+        dot.addEventListener('click', function() {
+          var index = parseInt(this.getAttribute('data-knr-slider-dot'));
+          stopAutoplay();
+          goTo(index);
+          startAutoplay();
+        });
+      });
+
+      // Touch/swipe support
+      var startX = 0;
+      var isDragging = false;
+
+      track.addEventListener('touchstart', function(e) {
+        startX = e.touches[0].clientX;
+        isDragging = true;
+        stopAutoplay();
+      }, { passive: true });
+
+      track.addEventListener('touchend', function(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        var endX = e.changedTouches[0].clientX;
+        var diff = startX - endX;
+        if (Math.abs(diff) > 40) {
+          if (diff > 0) goTo(currentIndex + 1);
+          else goTo(currentIndex - 1);
+        }
+        startAutoplay();
+      }, { passive: true });
+
+      // Keyboard navigation
+      slider.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') {
+          stopAutoplay();
+          goTo(currentIndex - 1);
+          startAutoplay();
+        }
+        if (e.key === 'ArrowRight') {
+          stopAutoplay();
+          goTo(currentIndex + 1);
+          startAutoplay();
+        }
+      });
+
+      // Pause on hover
+      if (enableAutoplay) {
+        slider.addEventListener('mouseenter', stopAutoplay);
+        slider.addEventListener('mouseleave', startAutoplay);
+      }
+
+      // Debounced resize
+      var resizeTimer;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+          maxIndex = Math.max(0, totalSlides - slidesPerView);
+          if (currentIndex > maxIndex) goTo(maxIndex);
+        }, 150);
+      });
+
+      goTo(0);
+      startAutoplay();
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "KNR Reinsurance",
+  "class": "knr-reinsurance-section",
+  "tag": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding",
+      "label": "Desktop Padding",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile Padding",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "items_gap",
+      "label": "Gap Between Items",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Background Color",
+      "default": "#DCD5C3"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "desc_color",
+      "label": "Description Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#DCD5C3"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title Font Size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "title_weight",
+      "label": "Title Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "title_spacing",
+      "label": "Title Letter Spacing",
+      "min": -5,
+      "max": 5,
+      "step": 1,
+      "unit": "em",
+      "default": -2,
+      "info": "Value is divided by 100. Default -2 = -0.02em"
+    },
+    {
+      "type": "range",
+      "id": "desc_size",
+      "label": "Description Font Size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "desc_line",
+      "label": "Description Line Height",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Slider Settings (Mobile)"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slider",
+      "label": "Enable Slider on Mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slider_tablet",
+      "label": "Enable Slider on Tablet",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "slides_per_view",
+      "label": "Slides Per View",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay Speed (ms)",
+      "min": 2000,
+      "max": 8000,
+      "step": 500,
+      "unit": "ms",
+      "default": 4000
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show Pagination Dots",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "dot_active",
+      "label": "Pagination Dot Active Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "dot_inactive",
+      "label": "Pagination Dot Inactive Color",
+      "default": "#B5A282"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show Arrows",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Layout Options"
+    },
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "Desktop Columns",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "tablet_columns",
+      "label": "Tablet Columns",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile Columns",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "content_align",
+      "label": "Content Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS Class"
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "label": "Container Width",
+      "options": [
+        { "value": "full-width", "label": "Full Width" },
+        { "value": "contained", "label": "Contained" }
+      ],
+      "default": "full-width"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animation",
+      "label": "Enable Animation",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Reinsurance Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "LIVRAISON OFFERTE"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Livraison offerte dès 60 € d'achat en France métropolitaine."
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Reinsurance",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "title": "LIVRAISON OFFERTE",
+            "description": "Livraison offerte dès 60 € d'achat en France métropolitaine."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "RETOURS GRATUITS",
+            "description": "Retours acceptés jusqu'à 30 jours après réception."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "PAIEMENT SÉCURISÉ",
+            "description": "Paiement 100 % sécurisé par carte bancaire, PayPal ou virement."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "SERVICE CLIENT",
+            "description": "Du lundi au vendredi de 9h à 18h par email et téléphone."
+          }
+        }
+      ],
+      "settings": {
+        "desktop_padding": 80,
+        "mobile_padding": 40,
+        "items_gap": 80,
+        "section_bg": "#DCD5C3",
+        "title_color": "#000000",
+        "desc_color": "#000000",
+        "border_color": "#DCD5C3",
+        "title_size": 14,
+        "title_weight": "400",
+        "title_spacing": -2,
+        "desc_size": 12,
+        "desc_line": 20,
+        "enable_slider": true,
+        "enable_slider_tablet": false,
+        "slides_per_view": 1,
+        "autoplay_speed": 4000,
+        "enable_autoplay": false,
+        "show_pagination": true,
+        "dot_active": "#000000",
+        "dot_inactive": "#B5A282",
+        "show_arrows": false,
+        "desktop_columns": "4",
+        "tablet_columns": "2",
+        "mobile_columns": "1",
+        "content_align": "center",
+        "container_width": "full-width",
+        "enable_animation": false
+      }
+    }
+  ]
+}
+{% endschema %}

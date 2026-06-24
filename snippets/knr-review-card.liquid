@@ -1,0 +1,28 @@
+<div class="knr-review-card">
+  <div class="knr-review-card__header">
+    <div class="knr-review-card__stars" aria-label="{{ rating }} sur 5">
+      {%- assign full_stars = rating | round -%}
+      {%- for i in (1..5) -%}
+        <span class="knr-review-card__star{% if i <= full_stars %} knr-review-card__star--filled{% else %} knr-review-card__star--empty{% endif %}" aria-hidden="true">{% if i <= full_stars %}★{% else %}☆{% endif %}</span>
+      {%- endfor -%}
+    </div>
+    {%- if date != blank -%}
+      <span class="knr-review-card__date">{{ date | date: "%d/%m/%Y" }}</span>
+    {%- endif -%}
+  </div>
+
+  <div class="knr-review-card__author">
+    <span class="knr-review-card__author-name">{{ author }}</span>
+    {%- if verified -%}
+      <span class="knr-review-card__verified">VÉRIFIÉ</span>
+    {%- endif -%}
+  </div>
+
+  {%- if usage_note != blank -%}
+    <p class="knr-review-card__usage-note">{{ usage_note }}</p>
+  {%- endif -%}
+
+  {%- if body != blank -%}
+    <p class="knr-review-card__body">{{ body }}</p>
+  {%- endif -%}
+</div>

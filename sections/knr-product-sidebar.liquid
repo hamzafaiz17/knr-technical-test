@@ -1,0 +1,778 @@
+{%- liquid
+  assign tabs_data = product.metafields.custom.tabs_data.value
+
+  assign reviews = product.metafields.custom.reviews.value
+  if reviews == blank
+    assign reviews = product.metafields.custom.reviews
+  endif
+  assign total_reviews = reviews | size
+  assign sum_ratings = 0
+  for review in reviews
+    assign r = review.rating | default: 0
+    assign sum_ratings = sum_ratings | plus: r
+  endfor
+  if total_reviews > 0
+    assign review_rating = sum_ratings | times: 1.0 | divided_by: total_reviews | round: 1
+  else
+    assign review_rating = 0
+  endif
+
+  assign upsell_items = ''
+  assign upsell_count = 0
+  assign current_tags = product.tags
+  if current_tags.size > 0
+    paginate collections.all.products by 250
+      for item in collections.all.products
+        if upsell_count >= 4
+          break
+        endif
+        if item.handle == product.handle
+          continue
+        endif
+        assign has_match = false
+        for tag in current_tags
+          if item.tags contains tag
+            assign has_match = true
+            break
+          endif
+        endfor
+        if has_match
+          if upsell_count > 0
+            assign upsell_items = upsell_items | append: ','
+          endif
+          assign upsell_items = upsell_items | append: item.handle
+          assign upsell_count = upsell_count | plus: 1
+        endif
+      endfor
+    endpaginate
+  endif
+-%}
+
+<aside class="knr-product-sidebar" role="complementary" aria-label="Product information">
+
+  <!-- ===== BREADCRUMB ===== -->
+  <nav class="knr-sidebar__breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Accueil</a>
+    <span class="knr-sidebar__breadcrumb-sep" aria-hidden="true">/</span>
+    <a href="{{ collection.url | default: routes.all_products_collection_url }}">{{ collection.title | default: 'Products' }}</a>
+    <span class="knr-sidebar__breadcrumb-sep" aria-hidden="true">/</span>
+    <span aria-current="page">{{ product.title }}</span>
+  </nav>
+
+  <!-- ===== TAGS / BENEFITS (Desktop) ===== -->
+  {% if product.tags.size > 0 %}
+    <div class="knr-sidebar__benefits">
+      {% for tag in product.tags limit: 4 %}
+        <span class="knr-sidebar__benefit">{{ tag }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- ===== PRODUCT NAME + PRICE + REVIEWS ===== -->
+  <div class="knr-sidebar__product-info">
+    <div class="knr-sidebar__price-mobile" data-mobile-price>
+      <span class="knr-sidebar__price-amount" data-sidebar-price>{{ product.price | money }}</span>
+      {% if product.compare_at_price > product.price %}
+        <span class="knr-sidebar__price-old" data-sidebar-compare>{{ product.compare_at_price | money }}</span>
+      {% endif %}
+      <span class="knr-sidebar__price-unit">{{ product.price | money }} / unité</span>
+    </div>
+    <h1 class="knr-sidebar__product-name">{{ product.title }}</h1>
+    <div class="knr-sidebar__reviews">
+      <div class="knr-sidebar__stars" aria-label="{{ review_rating }} stars out of 5">
+        {% assign rating_int = review_rating | round %}
+        {% for i in (1..5) %}
+          <svg class="knr-sidebar__star{% if i <= rating_int %} knr-sidebar__star--filled{% endif %}" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M6 0L7.35 4.05L11.5 4.25L8.2 7.15L9.4 11.5L6 9.2L2.6 11.5L3.8 7.15L0.5 4.25L4.65 4.05L6 0Z" fill="currentColor"/>
+          </svg>
+        {% endfor %}
+      </div>
+      <span class="knr-sidebar__review-count">{{ review_rating }}</span>
+      <span class="knr-sidebar__review-label">({{ total_reviews }} avis)</span>
+    </div>
+  </div>
+
+  <!-- ===== DESCRIPTION ===== -->
+  {% if product.description != blank %}
+    <div class="knr-sidebar__description">{{ product.description }}</div>
+  {% endif %}
+
+  <!-- ===== VARIANTS ===== -->
+  {% if product.variants.size > 1 %}
+    <div class="knr-sidebar__size">
+      <div class="knr-sidebar__variant-options">
+        {% for variant in product.variants limit: 5 %}
+          <button class="knr-sidebar__variant-btn{% if forloop.first %} is-active{% endif %}"
+                  data-variant-id="{{ variant.id }}"
+                  data-price="{{ variant.price | money }}"
+                  data-compare-price="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}"
+                  data-image="{{ variant.featured_image | img_url: 'master' }}"
+                  data-image-index="{{ variant.featured_image.position | minus: 1 | default: 0 }}"
+                  aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+            {{ variant.title }}
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- ===== PRICE (Desktop) ===== -->
+  <div class="knr-sidebar__price">
+    <div class="knr-sidebar__price-current">
+      <span class="knr-sidebar__price-amount" data-sidebar-price>{{ product.price | money }}</span>
+      {% if product.compare_at_price > product.price %}
+        <span class="knr-sidebar__price-old" data-sidebar-compare>{{ product.compare_at_price | money }}</span>
+      {% else %}
+        <span class="knr-sidebar__price-old" data-sidebar-compare style="display:none"></span>
+      {% endif %}
+    </div>
+    <span class="knr-sidebar__price-unit">{{ product.price | money }} / unité</span>
+  </div>
+
+  <!-- ===== ADD TO CART ===== -->
+  <form class="knr-sidebar__form" method="post" action="{{ routes.cart_add_url }}" data-sidebar-form>
+    <input type="hidden" name="id" value="{{ product.variants.first.id }}" data-variant-input>
+    <input type="hidden" name="quantity" value="1">
+    <button type="submit" class="knr-sidebar__add-btn" data-add-to-cart>Ajouter au panier</button>
+  </form>
+
+  <!-- ===== ANNOUNCEMENT SLIDER ===== -->
+  {%- comment -%}
+  To add/edit/reorder announcements:
+  Theme Editor → select this section → click "+ Add block"
+  → choose "Announcement" → edit text inline.
+  Each block = one slide. Drag to reorder.
+  {%- endcomment -%}
+
+  {%- liquid
+    assign ann_blocks = section.blocks | where: 'type', 'announcement'
+    assign ann_count = ann_blocks | size
+  -%}
+
+  {%- if ann_count > 0 -%}
+    {%- if ann_count == 1 -%}
+      {%- for block in ann_blocks -%}
+        <div class="knr-ann-slider__slide knr-ann-slider__slide--static" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != 'none' -%}
+            <span class="knr-ann-slider__icon">
+              {%- case block.settings.icon -%}
+                {%- when 'truck' -%}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h13V7H3v10z"/><path d="M16 11h4l3 3v3h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                {%- when 'check' -%}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                {%- when 'clock' -%}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {%- endcase -%}
+            </span>
+          {%- endif -%}
+          <div class="knr-ann-slider__text">{{ block.settings.text }}</div>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      <div class="knr-ann-slider" id="knr-ann-slider-{{ section.id }}" data-total="{{ ann_count }}">
+        <div class="knr-ann-slider__track">
+          {%- for block in ann_blocks -%}
+            <div class="knr-ann-slider__slide" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != 'none' -%}
+                <span class="knr-ann-slider__icon">
+                  {%- case block.settings.icon -%}
+                    {%- when 'truck' -%}
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h13V7H3v10z"/><path d="M16 11h4l3 3v3h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                    {%- when 'check' -%}
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    {%- when 'clock' -%}
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  {%- endcase -%}
+                </span>
+              {%- endif -%}
+              <div class="knr-ann-slider__text">{{ block.settings.text }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="knr-ann-slider__dots">
+          {%- for block in ann_blocks -%}
+            <button class="knr-ann-slider__dot{% if forloop.first %} knr-ann-slider__dot--active{% endif %}" data-dot="{{ forloop.index0 }}" aria-label="Annonce {{ forloop.index }}"></button>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  <!-- ===== ACCORDION TABS ===== -->
+  <div class="knr-sidebar__accordion" data-accordion>
+    <div class="knr-sidebar__accordion-item">
+      <button class="knr-sidebar__accordion-header" aria-expanded="true" data-accordion-btn>
+        <span>{{ section.settings.tab_1_label | default: 'Description' }}</span>
+        <svg class="knr-sidebar__accordion-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+          <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="knr-sidebar__accordion-content" data-accordion-content>
+        <div class="knr-sidebar__accordion-text">{{ tabs_data.description | default: product.description }}</div>
+      </div>
+    </div>
+    <div class="knr-sidebar__accordion-item">
+      <button class="knr-sidebar__accordion-header" aria-expanded="false" data-accordion-btn>
+        <span>{{ section.settings.tab_2_label | default: 'Bienfaits' }}</span>
+        <svg class="knr-sidebar__accordion-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+          <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="knr-sidebar__accordion-content" hidden data-accordion-content>
+        <div class="knr-sidebar__accordion-text">{{ tabs_data.bienfaits }}</div>
+      </div>
+    </div>
+    <div class="knr-sidebar__accordion-item">
+      <button class="knr-sidebar__accordion-header" aria-expanded="false" data-accordion-btn>
+        <span>{{ section.settings.tab_3_label | default: 'Ingrédients clés' }}</span>
+        <svg class="knr-sidebar__accordion-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+          <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="knr-sidebar__accordion-content" hidden data-accordion-content>
+        <div class="knr-sidebar__accordion-text">{{ tabs_data.ingredients_cles }}</div>
+      </div>
+    </div>
+    <div class="knr-sidebar__accordion-item">
+      <button class="knr-sidebar__accordion-header" aria-expanded="false" data-accordion-btn>
+        <span>{{ section.settings.tab_4_label | default: 'Type de peaux' }}</span>
+        <svg class="knr-sidebar__accordion-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+          <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="knr-sidebar__accordion-content" hidden data-accordion-content>
+        <div class="knr-sidebar__accordion-text">{{ tabs_data.adapte_aux_peaux }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== COMPLÉTEZ VOTRE RITUEL ===== -->
+  {%- if upsell_items != blank -%}
+    <div class="knr-sidebar__upsell">
+      <div class="knr-sidebar__upsell-header">
+        <span class="knr-sidebar__upsell-title">{{ section.settings.upsell_title | default: 'Complétez votre rituel' }}</span>
+        <div class="knr-sidebar__upsell-arrows">
+          <span class="knr-sidebar__upsell-arrow knr-sidebar__upsell-arrow--prev" data-upsell-arrow-prev>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="knr-sidebar__upsell-arrow knr-sidebar__upsell-arrow--next" data-upsell-arrow-next>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+      <div class="knr-sidebar__upsell-grid" data-upsell-grid>
+        {% assign upsell_handles = upsell_items | split: ',' %}
+        {% for handle in upsell_handles limit: 4 %}
+          {% assign upsell = all_products[handle] %}
+          {% if upsell != blank %}
+            <div class="knr-sidebar__upsell-item">
+              <div class="knr-sidebar__upsell-image-wrap">
+                <img src="{{ upsell.featured_image | img_url: '200x' }}" alt="{{ upsell.title }}" loading="lazy" width="120" height="156">
+                <button class="knr-sidebar__upsell-plus" data-upsell-id="{{ upsell.variants.first.id }}" aria-label="Ajouter {{ upsell.title | escape }}">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="knr-sidebar__upsell-item-info">
+                <span class="knr-sidebar__upsell-name">{{ upsell.title }}</span>
+                <span class="knr-sidebar__upsell-price">{{ upsell.price | money }}</span>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+  {%- endif -%}
+
+</aside>
+
+{% style %}
+#shopify-section-{{ section.id }} {
+  --knr-sidebar-product-name-size: {{ section.settings.product_name_size }}px;
+  --knr-sidebar-product-name-line-height: {{ section.settings.product_name_line_height }}px;
+  --knr-sidebar-description-size: {{ section.settings.description_size }}px;
+  --knr-sidebar-variant-btn-size: {{ section.settings.variant_btn_font_size }}px;
+  --knr-sidebar-price-size: {{ section.settings.price_font_size }}px;
+  --knr-sidebar-review-star-size: {{ section.settings.review_star_size }}px;
+  --knr-sidebar-review-count-size: {{ section.settings.review_count_size }}px;
+  --knr-sidebar-upsell-image-width: {{ section.settings.upsell_image_width }}px;
+  --knr-sidebar-upsell-image-height: {% if section.settings.upsell_image_height == 0 %}auto{% else %}{{ section.settings.upsell_image_height }}px{% endif %};
+  --knr-sidebar-upsell-name-size: {{ section.settings.upsell_name_size }}px;
+  --knr-sidebar-upsell-price-size: {{ section.settings.upsell_price_size }}px;
+}
+
+.knr-ann-slider {
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+  font-size: {{ section.settings.ann_font_size }}px;
+  color: {{ section.settings.ann_text_color }};
+  font-family: Inter, sans-serif;
+  cursor: pointer;
+}
+.knr-ann-slider__track {
+  display: flex;
+  transition: transform 0.35s ease;
+}
+.knr-ann-slider__slide {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.knr-ann-slider__text {
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+  font-size: {{ section.settings.ann_font_size }}px;
+  line-height: {{ section.settings.ann_line_height }}px;
+  letter-spacing: {{ section.settings.ann_letter_spacing | times: 1.0 | divided_by: 100 }}em;
+  text-align: center;
+  vertical-align: middle;
+}
+.knr-ann-slider__slide--static {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.knr-ann-slider__dots {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+.knr-ann-slider__dot {
+  width: {{ section.settings.ann_dot_width }}px;
+  height: {{ section.settings.ann_dot_height }}px;
+  background: {{ section.settings.ann_dot_color }};
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s ease;
+  padding: 0;
+}
+.knr-ann-slider__dot--active {
+  background: {{ section.settings.ann_dot_active_color }};
+}
+.knr-ann-slider__dot:hover:not(.knr-ann-slider__dot--active) {
+  background: #888;
+}
+
+{% endstyle %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  (function(sectionId) {
+    var container = document.getElementById('knr-ann-slider-' + sectionId);
+    if (!container) return;
+    var track = container.querySelector('.knr-ann-slider__track');
+    var dots = container.querySelectorAll('.knr-ann-slider__dot');
+    var total = parseInt(container.getAttribute('data-total'), 10);
+    if (!track || !dots.length || !total || total < 2) return;
+    var currentIndex = 0;
+    var interval;
+    var isDragging = false;
+    var startX = 0;
+    var dragOffset = 0;
+
+    function getW() {
+      return container.offsetWidth;
+    }
+
+    function goToSlide(index) {
+      track.style.transition = 'transform 0.35s ease';
+      track.style.transform = 'translateX(-' + (index * getW()) + 'px)';
+      for (var i = 0; i < dots.length; i++) {
+        dots[i].classList.remove('knr-ann-slider__dot--active');
+      }
+      if (dots[index]) dots[index].classList.add('knr-ann-slider__dot--active');
+      currentIndex = index;
+    }
+
+    function dragStart(clientX) {
+      isDragging = true;
+      startX = clientX;
+      dragOffset = 0;
+      track.style.transition = 'none';
+      stopAuto();
+    }
+
+    function dragMove(clientX) {
+      if (!isDragging) return;
+      dragOffset = clientX - startX;
+      var basePx = currentIndex * getW();
+      track.style.transform = 'translateX(-' + (basePx - dragOffset) + 'px)';
+    }
+
+    function dragEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      var threshold = getW() * 0.25;
+      if (dragOffset < -threshold && currentIndex < total - 1) {
+        goToSlide(currentIndex + 1);
+      } else if (dragOffset > threshold && currentIndex > 0) {
+        goToSlide(currentIndex - 1);
+      } else {
+        goToSlide(currentIndex);
+      }
+      startAuto();
+    }
+
+    for (var i = 0; i < dots.length; i++) {
+      (function(idx) {
+        dots[idx].addEventListener('click', function() { stopAuto(); goToSlide(idx); startAuto(); });
+      })(i);
+    }
+
+    track.addEventListener('mousedown', function(e) { dragStart(e.clientX); e.preventDefault(); });
+    document.addEventListener('mousemove', function(e) { dragMove(e.clientX); });
+    document.addEventListener('mouseup', function() { dragEnd(); });
+
+    track.addEventListener('touchstart', function(e) { dragStart(e.touches[0].clientX); }, { passive: true });
+    document.addEventListener('touchmove', function(e) { dragMove(e.touches[0].clientX); }, { passive: true });
+    document.addEventListener('touchend', function() { dragEnd(); });
+
+    function startAuto() {
+      stopAuto();
+      interval = setInterval(function() {
+        goToSlide((currentIndex + 1) % total);
+      }, 4000);
+    }
+
+    function stopAuto() {
+      clearInterval(interval);
+    }
+
+    container.addEventListener('mouseenter', stopAuto);
+    container.addEventListener('mouseleave', startAuto);
+
+    goToSlide(0);
+    startAuto();
+  })('{{ section.id }}');
+});
+
+</script>
+
+{% schema %}
+{
+  "name": "KNR Product Sidebar",
+  "tag": "section",
+  "class": "knr-product-sidebar-section",
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "Tabs"
+    },
+    {
+      "type": "text",
+      "id": "tab_1_label",
+      "label": "Tab 1 label",
+      "default": "Description"
+    },
+    {
+      "type": "text",
+      "id": "tab_2_label",
+      "label": "Tab 2 label",
+      "default": "Bienfaits"
+    },
+    {
+      "type": "text",
+      "id": "tab_3_label",
+      "label": "Tab 3 label",
+      "default": "Ingrédients clés"
+    },
+    {
+      "type": "text",
+      "id": "tab_4_label",
+      "label": "Tab 4 label",
+      "default": "Type de peaux"
+    },
+    {
+      "type": "header",
+      "content": "Upsell"
+    },
+    {
+      "type": "text",
+      "id": "upsell_title",
+      "label": "Upsell section title",
+      "default": "Complétez votre rituel"
+    },
+    {
+      "type": "header",
+      "content": "Typography & Sizing"
+    },
+    {
+      "type": "range",
+      "id": "product_name_size",
+      "label": "Product Name Font Size",
+      "min": 16,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "product_name_line_height",
+      "label": "Product Name Line Height",
+      "min": 20,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description Font Size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "variant_btn_font_size",
+      "label": "Variant Button Font Size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "price_font_size",
+      "label": "Price Font Size",
+      "min": 16,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "review_star_size",
+      "label": "Review Star Size",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "review_count_size",
+      "label": "Review Count Font Size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "upsell_image_width",
+      "label": "Upsell Image Width",
+      "min": 80,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "upsell_image_height",
+      "label": "Upsell Image Height",
+      "min": 0,
+      "max": 220,
+      "step": 5,
+      "unit": "px",
+      "default": 0,
+      "info": "Set to 0 for auto height"
+    },
+    {
+      "type": "range",
+      "id": "upsell_name_size",
+      "label": "Upsell Product Name Size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "upsell_price_size",
+      "label": "Upsell Price Size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Announcement Slider"
+    },
+    {
+      "type": "range",
+      "id": "ann_font_size",
+      "label": "Font size",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "ann_text_color",
+      "label": "Text color",
+      "default": "#555555"
+    },
+    {
+      "type": "range",
+      "id": "ann_line_height",
+      "label": "Line height",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "ann_letter_spacing",
+      "label": "Letter spacing",
+      "min": -5,
+      "max": 5,
+      "step": 1,
+      "default": -2,
+      "unit": "%"
+    },
+    {
+      "type": "color",
+      "id": "ann_dot_color",
+      "label": "Dot color",
+      "default": "#D0CECA"
+    },
+    {
+      "type": "color",
+      "id": "ann_dot_active_color",
+      "label": "Active dot color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "ann_dot_width",
+      "label": "Dot width",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "ann_dot_height",
+      "label": "Dot height",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 2,
+      "unit": "px"
+    }
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Announcement text",
+          "default": "<p>En stock, livraison estimée Mercredi 25 f\u00e9vrier.</p>"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "check", "label": "Check" },
+            { "value": "clock", "label": "Clock" }
+          ],
+          "default": "none"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Product Sidebar",
+      "settings": {
+        "tab_1_label": "Description",
+        "tab_2_label": "Bienfaits",
+        "tab_3_label": "Ingrédients clés",
+        "tab_4_label": "Type de peaux",
+        "upsell_title": "Complétez votre rituel",
+        "product_name_size": 20,
+        "product_name_line_height": 28,
+        "description_size": 14,
+        "variant_btn_font_size": 12,
+        "price_font_size": 22,
+        "review_star_size": 12,
+        "review_count_size": 14,
+        "upsell_image_width": 120,
+        "upsell_image_height": 0,
+        "upsell_name_size": 12,
+        "upsell_price_size": 12,
+        "ann_font_size": 10,
+        "ann_text_color": "#555555",
+        "ann_line_height": 14,
+        "ann_letter_spacing": -2,
+        "ann_dot_color": "#D0CECA",
+        "ann_dot_active_color": "#000000",
+        "ann_dot_width": 20,
+        "ann_dot_height": 2
+      },
+      "blocks": [
+        {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>En stock, livraison estim\u00e9e Mercredi 25 f\u00e9vrier.<\/p>",
+            "icon": "truck"
+          }
+        },
+        {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>Livraison offerte d\u00e8s 50\u20ac d'achat \u2014 Retours sous 30 jours<\/p>",
+            "icon": "check"
+          }
+        },
+        {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>Paiement 100% s\u00e9curis\u00e9<\/p>",
+            "icon": "clock"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

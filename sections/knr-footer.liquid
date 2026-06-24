@@ -1,0 +1,804 @@
+{%- if section.settings.show_section -%}
+{%- liquid
+  assign desktop_padding_top = section.settings.desktop_padding_top
+  assign desktop_padding_bottom = section.settings.desktop_padding_bottom
+  assign mobile_padding_top = section.settings.mobile_padding_top
+  assign mobile_padding_bottom = section.settings.mobile_padding_bottom
+  assign footer_bg = section.settings.footer_bg
+  assign heading_color = section.settings.heading_color
+  assign text_color = section.settings.text_color
+  assign link_color = section.settings.link_color
+  assign link_hover = section.settings.link_hover
+  assign border_color = section.settings.border_color
+  assign social_color = section.settings.social_color
+  assign heading_size = section.settings.heading_size
+  assign heading_weight = section.settings.heading_weight
+  assign link_size = section.settings.link_size
+  assign desc_size = section.settings.desc_size
+  assign desc_line_height = section.settings.desc_line_height
+  assign logo_font_size = section.settings.logo_font_size
+  assign menu_1 = section.settings.menu_1
+  assign menu_1_title = section.settings.menu_1_title
+  assign menu_2 = section.settings.menu_2
+  assign menu_2_title = section.settings.menu_2_title
+  assign menu_3 = section.settings.menu_3
+  assign menu_3_title = section.settings.menu_3_title
+  assign brand_title = section.settings.brand_title
+  assign brand_description = section.settings.brand_description
+  assign show_brand = section.settings.show_brand
+  assign cert_text = section.settings.cert_text
+  assign cert_button_text = section.settings.cert_button_text
+  assign cert_button_url = section.settings.cert_button_url
+  assign cert_badge = section.settings.cert_badge
+  assign show_cert = section.settings.show_cert
+  assign logo_type = section.settings.logo_type
+  assign logo_image = section.settings.logo_image
+  assign logo_width = section.settings.logo_width
+  assign logo_text = section.settings.logo_text
+  assign show_logo = section.settings.show_logo
+  assign show_selectors = section.settings.show_selectors
+  assign default_country = section.settings.default_country
+  assign country_options = section.settings.country_options | split: ','
+  assign default_language = section.settings.default_language
+  assign language_options = section.settings.language_options | split: ','
+  assign facebook_url = section.settings.facebook_url
+  assign instagram_url = section.settings.instagram_url
+  assign tiktok_url = section.settings.tiktok_url
+  assign linkedin_url = section.settings.linkedin_url
+  assign show_social = section.settings.show_social
+  assign copyright_text = section.settings.copyright_text
+  assign show_copyright = section.settings.show_copyright
+  assign css_class = section.settings.css_class
+  assign enable_animation = section.settings.enable_animation
+  assign selector_font_family = section.settings.selector_font_family
+  assign selector_font_weight = section.settings.selector_font_weight
+  assign selector_font_size = section.settings.selector_font_size
+  assign selector_line_height = section.settings.selector_line_height
+  assign selector_letter_spacing = section.settings.selector_letter_spacing
+  assign selector_gap = section.settings.selector_gap
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --footer-bg: {{ footer_bg }};
+    --heading-color: {{ heading_color }};
+    --text-color: {{ text_color }};
+    --link-color: {{ link_color }};
+    --link-hover: {{ link_hover }};
+    --border-color: {{ border_color }};
+    --social-color: {{ social_color }};
+    --heading-size: {{ heading_size }}px;
+    --heading-weight: {{ heading_weight }};
+    --link-size: {{ link_size }}px;
+    --desc-size: {{ desc_size }}px;
+    --desc-line-height: {{ desc_line_height }}px;
+    --logo-size: {{ logo_font_size }}px;
+    --desktop-padding-top: {{ desktop_padding_top }}px;
+    --desktop-padding-bottom: {{ desktop_padding_bottom }}px;
+    --mobile-padding-top: {{ mobile_padding_top }}px;
+    --mobile-padding-bottom: {{ mobile_padding_bottom }}px;
+    --selector-font-family: {{ selector_font_family }};
+    --selector-font-weight: {{ selector_font_weight }};
+    --selector-font-size: {{ selector_font_size }}px;
+    --selector-line-height: {{ selector_line_height }}px;
+    --selector-letter-spacing: {{ selector_letter_spacing }}px;
+    --selector-gap: {{ selector_gap }}px;
+  }
+  #shopify-section-{{ section.id }} .knr-footer__inner {
+    max-width: {% if section.settings.container_width == 'contained' %}1200px{% else %}100%{% endif %};
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .knr-footer__inner {
+      padding: 0 24px;
+    }
+  }
+{%- endstyle -%}
+
+<footer class="knr-footer{% if css_class != blank %} {{ css_class }}{% endif %}{% if enable_animation %} knr-footer--animated{% endif %}" role="contentinfo">
+  <div class="knr-footer__inner">
+
+    <!-- ========== MAIN FOOTER CONTENT (4 Columns) ========== -->
+    <div class="knr-footer__main">
+
+      <!-- Column 1: Menu 1 -->
+      <div class="knr-footer__col" data-footer-accordion>
+        <button class="knr-footer__heading" data-footer-accordion-toggle>
+          {{ menu_1_title }}
+          <span class="knr-footer__accordion-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M4.5 9L7.5 6L4.5 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="knr-footer__links-wrapper" data-footer-accordion-panel>
+          {%- if linklists[menu_1].links.size > 0 -%}
+          <ul class="knr-footer__links">
+            {%- for link in linklists[menu_1].links -%}
+            <li><a href="{{ link.url }}" class="knr-footer__link">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Column 2: Menu 2 -->
+      <div class="knr-footer__col" data-footer-accordion>
+        <button class="knr-footer__heading" data-footer-accordion-toggle>
+          {{ menu_2_title }}
+          <span class="knr-footer__accordion-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M4.5 9L7.5 6L4.5 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="knr-footer__links-wrapper" data-footer-accordion-panel>
+          {%- if linklists[menu_2].links.size > 0 -%}
+          <ul class="knr-footer__links">
+            {%- for link in linklists[menu_2].links -%}
+            <li><a href="{{ link.url }}" class="knr-footer__link">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Column 3: Menu 3 -->
+      <div class="knr-footer__col" data-footer-accordion>
+        <button class="knr-footer__heading" data-footer-accordion-toggle>
+          {{ menu_3_title }}
+          <span class="knr-footer__accordion-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M4.5 9L7.5 6L4.5 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+        <div class="knr-footer__links-wrapper" data-footer-accordion-panel>
+          {%- if linklists[menu_3].links.size > 0 -%}
+          <ul class="knr-footer__links">
+            {%- for link in linklists[menu_3].links -%}
+            <li><a href="{{ link.url }}" class="knr-footer__link">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Column 4: Brand -->
+      <div class="knr-footer__brand">
+        {%- if show_brand -%}
+        <h4 class="knr-footer__heading">{{ brand_title }}</h4>
+        {%- if brand_description != blank -%}
+        <p class="knr-footer__description">{{ brand_description }}</p>
+        {%- endif -%}
+        {%- endif -%}
+
+        {%- if show_cert -%}
+        <div class="knr-footer__certification">
+          {%- if cert_badge != blank -%}
+          <img
+            src="{{ cert_badge | image_url: width: 100 }}"
+            alt="Certification badge"
+            loading="lazy"
+            class="knr-footer__cert-badge"
+            width="80"
+            height="{{ 80 | divided_by: cert_badge.aspect_ratio | round }}"
+          >
+          {%- endif -%}
+          <span class="knr-footer__cert-text">{{ cert_text }}</span>
+          {%- if cert_button_text != blank -%}
+          <a href="{{ cert_button_url | default: '#' }}" class="knr-footer__cert-button">
+            {{ cert_button_text }}
+          </a>
+          {%- endif -%}
+        </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- ========== LOGO SECTION ========== -->
+    {%- if show_logo -%}
+    <div class="knr-footer__logo-section">
+      {%- if logo_type == 'image' and logo_image != blank -%}
+      <img
+        src="{{ logo_image | image_url: width: logo_width }}"
+        alt="{{ shop.name }}"
+        width="{{ logo_width }}"
+        loading="lazy"
+        class="knr-footer__logo-image"
+        style="max-width: {{ logo_width }}px;"
+      >
+      {%- else -%}
+      <span class="knr-footer__logo-text">{{ logo_text }}</span>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+
+    <!-- ========== BOTTOM BAR (3 Columns) ========== -->
+    <div class="knr-footer__bottom">
+
+      <!-- Left: Selectors -->
+      <div class="knr-footer__selectors">
+        {%- if show_selectors -%}
+        <div class="knr-footer__selector">
+          <select aria-label="Country">
+            {%- for country in country_options -%}
+            {%- assign c = country | strip -%}
+            {%- if c != blank -%}
+            <option value="{{ c }}" {% if forloop.first %}selected{% endif %}>{{ c }}</option>
+            {%- endif -%}
+            {%- endfor -%}
+          </select>
+          {% render 'icon-chevron-down' %}
+        </div>
+        <div class="knr-footer__selector">
+          <select aria-label="Language">
+            {%- for language in language_options -%}
+            {%- assign l = language | strip -%}
+            {%- if l != blank -%}
+            <option value="{{ l }}" {% if forloop.first %}selected{% endif %}>{{ l }}</option>
+            {%- endif -%}
+            {%- endfor -%}
+          </select>
+          {% render 'icon-chevron-down' %}
+        </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Center: Copyright -->
+      <div class="knr-footer__copyright">
+        {%- if show_copyright -%}
+        <p>{{ copyright_text }}</p>
+        {%- endif -%}
+      </div>
+
+      <!-- Right: Social Icons -->
+      <div class="knr-footer__social">
+        {%- if show_social -%}
+          {%- if facebook_url != blank -%}
+          <a href="{{ facebook_url }}" aria-label="Facebook" target="_blank" rel="noopener noreferrer">{% render 'icon-facebook' %}</a>
+          {%- endif -%}
+          {%- if instagram_url != blank -%}
+          <a href="{{ instagram_url }}" aria-label="Instagram" target="_blank" rel="noopener noreferrer">{% render 'icon-instagram' %}</a>
+          {%- endif -%}
+          {%- if tiktok_url != blank -%}
+          <a href="{{ tiktok_url }}" aria-label="TikTok" target="_blank" rel="noopener noreferrer">{% render 'icon-tiktok' %}</a>
+          {%- endif -%}
+          {%- if linkedin_url != blank -%}
+          <a href="{{ linkedin_url }}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">{% render 'icon-linkedin' %}</a>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</footer>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "KNR Footer",
+  "tag": "section",
+  "class": "knr-footer-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "label": "Desktop Padding Top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile Padding Top",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile Padding Bottom",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "footer_bg",
+      "label": "Background Color",
+      "default": "#F9F8F5"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "link_hover",
+      "label": "Link Hover Color",
+      "default": "#B5A282"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#DCD5C3"
+    },
+    {
+      "type": "color",
+      "id": "social_color",
+      "label": "Social Icon Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "link_size",
+      "label": "Link Font Size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_size",
+      "label": "Description Font Size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_line_height",
+      "label": "Description Line Height",
+      "min": 18,
+      "max": 28,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Menus"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "Menu 1",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "menu_1_title",
+      "label": "Menu 1 Title",
+      "default": "DÉCOUVRIR"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Menu 2",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "menu_2_title",
+      "label": "Menu 2 Title",
+      "default": "SERVICE CLIENT"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_3",
+      "label": "Menu 3",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "menu_3_title",
+      "label": "Menu 3 Title",
+      "default": "LÉGAL & TRANSPARENCE"
+    },
+    {
+      "type": "header",
+      "content": "Brand Information"
+    },
+    {
+      "type": "text",
+      "id": "brand_title",
+      "label": "Brand Title",
+      "default": "À PROPOS DE MAISON CÉLESTINE"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand Description",
+      "default": "Maison Célestine est une marque de soins anti-âge haut de gamme formulée autour d'actifs rares et certifiés biologiques, guidée par une expertise médicale et un rituel simple, précis et efficace."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_brand",
+      "label": "Show Brand Section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cert_text",
+      "label": "Certification Text",
+      "default": "Certifié COSMOS ORGANIC par ECOCERT Greenlife"
+    },
+    {
+      "type": "text",
+      "id": "cert_button_text",
+      "label": "Certification Button Text",
+      "default": "Voir le certificat"
+    },
+    {
+      "type": "url",
+      "id": "cert_button_url",
+      "label": "Certification Button URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "cert_badge",
+      "label": "Certification Badge Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cert",
+      "label": "Show Certification",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Logo Section"
+    },
+    {
+      "type": "select",
+      "id": "logo_type",
+      "label": "Logo Type",
+      "options": [
+        { "value": "text", "label": "Text" },
+        { "value": "image", "label": "Image" }
+      ],
+      "default": "text"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Footer Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo Width",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "default": 200,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text",
+      "default": "maison célestine"
+    },
+    {
+      "type": "range",
+      "id": "logo_font_size",
+      "label": "Logo Text Size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_logo",
+      "label": "Show Logo Section",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Country & Language"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_selectors",
+      "label": "Show Selectors",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "default_country",
+      "label": "Default Country",
+      "default": "France (FR)"
+    },
+    {
+      "type": "textarea",
+      "id": "country_options",
+      "label": "Country Options (comma separated)",
+      "default": "France (FR),United Kingdom (UK),United States (US)"
+    },
+    {
+      "type": "text",
+      "id": "default_language",
+      "label": "Default Language",
+      "default": "Français"
+    },
+    {
+      "type": "textarea",
+      "id": "language_options",
+      "label": "Language Options (comma separated)",
+      "default": "Français,English,Español,Deutsch"
+    },
+    {
+      "type": "header",
+      "content": "Selector Typography"
+    },
+    {
+      "type": "select",
+      "id": "selector_font_family",
+      "label": "Font Family",
+      "options": [
+        { "value": "Inter", "label": "Inter" },
+        { "value": "Arial, sans-serif", "label": "Arial" },
+        { "value": "Helvetica, sans-serif", "label": "Helvetica" },
+        { "value": "Georgia, serif", "label": "Georgia" },
+        { "value": "'Times New Roman', serif", "label": "Times New Roman" },
+        { "value": "Verdana, sans-serif", "label": "Verdana" }
+      ],
+      "default": "Inter"
+    },
+    {
+      "type": "select",
+      "id": "selector_font_weight",
+      "label": "Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "selector_font_size",
+      "label": "Font Size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "selector_line_height",
+      "label": "Line Height",
+      "min": 14,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "selector_letter_spacing",
+      "label": "Letter Spacing",
+      "min": -5,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "selector_gap",
+      "label": "Icon Gap",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Social Media"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "url",
+      "id": "linkedin_url",
+      "label": "LinkedIn URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show Social Icons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Copyright"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "© 2026 Maison Célestine. Tous droits réservés."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_copyright",
+      "label": "Show Copyright",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS Class"
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "label": "Container Width",
+      "options": [
+        { "value": "full-width", "label": "Full Width" },
+        { "value": "contained", "label": "Contained" }
+      ],
+      "default": "contained"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animation",
+      "label": "Enable Animation",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Footer",
+      "settings": {
+        "show_section": true,
+        "desktop_padding_top": 80,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "footer_bg": "#F9F8F5",
+        "heading_color": "#000000",
+        "text_color": "#000000",
+        "link_color": "#000000",
+        "link_hover": "#B5A282",
+        "border_color": "#DCD5C3",
+        "social_color": "#000000",
+        "heading_size": 14,
+        "heading_weight": "400",
+        "link_size": 12,
+        "desc_size": 12,
+        "desc_line_height": 20,
+        "menu_1_title": "DÉCOUVRIR",
+        "menu_2_title": "SERVICE CLIENT",
+        "menu_3_title": "LÉGAL & TRANSPARENCE",
+        "brand_title": "À PROPOS DE MAISON CÉLESTINE",
+        "brand_description": "Maison Célestine est une marque de soins anti-âge haut de gamme formulée autour d'actifs rares et certifiés biologiques, guidée par une expertise médicale et un rituel simple, précis et efficace.",
+        "show_brand": true,
+        "cert_text": "Certifié COSMOS ORGANIC par ECOCERT Greenlife",
+        "cert_button_text": "Voir le certificat",
+        "cert_button_url": "",
+        "show_cert": true,
+        "logo_type": "text",
+        "logo_width": 200,
+        "logo_text": "maison célestine",
+        "show_logo": true,
+        "show_selectors": true,
+        "default_country": "France (FR)",
+        "country_options": "France (FR),United Kingdom (UK),United States (US)",
+        "default_language": "Français",
+        "language_options": "Français,English,Español,Deutsch",
+        "show_social": true,
+        "copyright_text": "© 2026 Maison Célestine. Tous droits réservés.",
+        "show_copyright": true,
+        "container_width": "contained",
+        "enable_animation": false
+      }
+    }
+  ]
+}
+{% endschema %}

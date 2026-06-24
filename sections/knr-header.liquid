@@ -1,0 +1,1017 @@
+
+{%- liquid
+  assign enable_top_bar = section.settings.enable_top_bar
+  assign top_bar_text = section.settings.top_bar_text
+  assign top_bar_bg = section.settings.top_bar_bg
+  assign top_bar_text_color = section.settings.top_bar_text_color
+  assign top_bar_height = section.settings.top_bar_height
+  assign top_bar_font_size = section.settings.top_bar_font_size
+  assign top_bar_font_family = section.settings.top_bar_font_family
+
+  assign header_bg = section.settings.header_bg
+  assign header_text_color = section.settings.header_text_color
+  assign header_hover_color = section.settings.header_hover_color
+  assign header_height = section.settings.header_height
+  assign transition_speed = section.settings.transition_speed
+
+  assign logo = section.settings.logo
+  assign logo_width = section.settings.logo_width
+
+  assign icon_color = section.settings.icon_color
+  assign icon_size = section.settings.icon_size
+  assign enable_cart_count = section.settings.enable_cart_count
+  assign enable_search = section.settings.enable_search
+  assign search_height = section.settings.search_height
+  assign enable_account = section.settings.enable_account
+  assign enable_location = section.settings.enable_location
+
+  assign menu_link_color = section.settings.menu_link_color
+  assign menu_font_size = section.settings.menu_font_size
+  assign menu_font_weight = section.settings.menu_font_weight
+  assign menu_letter_spacing = section.settings.menu_letter_spacing
+  assign menu_text_transform = section.settings.menu_text_transform
+  assign menu_font_family = section.settings.menu_font_family
+  assign menu_gap = section.settings.menu_gap
+  assign menu_link_padding_x = section.settings.menu_link_padding_x
+  assign menu_link_padding_y = section.settings.menu_link_padding_y
+
+  assign dropdown_bg = section.settings.dropdown_bg
+  assign dropdown_font_size = section.settings.dropdown_font_size
+  assign dropdown_font_weight = section.settings.dropdown_font_weight
+  assign dropdown_letter_spacing = section.settings.dropdown_letter_spacing
+  assign dropdown_text_transform = section.settings.dropdown_text_transform
+  assign dropdown_font_family = section.settings.dropdown_font_family
+  assign dropdown_border_radius = section.settings.dropdown_border_radius
+  assign dropdown_link_padding_x = section.settings.dropdown_link_padding_x
+  assign dropdown_link_padding_y = section.settings.dropdown_link_padding_y
+
+  assign mobile_menu_bg = section.settings.mobile_menu_bg
+  assign mobile_menu_font_size = section.settings.mobile_menu_font_size
+  assign mobile_menu_font_weight = section.settings.mobile_menu_font_weight
+  assign mobile_menu_letter_spacing = section.settings.mobile_menu_letter_spacing
+  assign mobile_menu_text_transform = section.settings.mobile_menu_text_transform
+  assign mobile_menu_font_family = section.settings.mobile_menu_font_family
+
+  assign cart_count_bg = section.settings.cart_count_bg
+  assign cart_count_text = section.settings.cart_count_text
+
+  assign menu = section.settings.menu
+  assign transparent_header = section.settings.transparent_header
+-%}
+
+{%- capture header_classes -%}
+  knr-header
+  {% if transparent_header %} knr-header--transparent{% endif %}
+{%- endcapture -%}
+
+{%- style -%}
+  .knr-top-bar {
+    --knr-top-bar-height: {{ top_bar_height }}px;
+    --knr-top-bar-font-size: {{ top_bar_font_size }}px;
+    --knr-top-bar-font-family: {{ top_bar_font_family }};
+    background-color: {{ top_bar_bg }};
+    color: {{ top_bar_text_color }};
+  }
+
+  .knr-header {
+    --knr-transition-speed: {{ transition_speed }}s;
+    --knr-header-height: {{ header_height }}px;
+    --knr-menu-font-size: {{ menu_font_size }}px;
+    --knr-menu-font-weight: {{ menu_font_weight }};
+    --knr-menu-letter-spacing: {{ menu_letter_spacing }}px;
+    --knr-menu-text-transform: {{ menu_text_transform }};
+    --knr-menu-font-family: {{ menu_font_family }};
+    --knr-menu-gap: {{ menu_gap }}px;
+    --knr-menu-link-padding-x: {{ menu_link_padding_x }}px;
+    --knr-menu-link-padding-y: {{ menu_link_padding_y }}px;
+    --knr-dropdown-font-size: {{ dropdown_font_size }}px;
+    --knr-dropdown-font-weight: {{ dropdown_font_weight }};
+    --knr-dropdown-letter-spacing: {{ dropdown_letter_spacing }}px;
+    --knr-dropdown-text-transform: {{ dropdown_text_transform }};
+    --knr-dropdown-font-family: {{ dropdown_font_family }};
+    --knr-dropdown-border-radius: {{ dropdown_border_radius }}px;
+    --knr-dropdown-link-padding-x: {{ dropdown_link_padding_x }}px;
+    --knr-dropdown-link-padding-y: {{ dropdown_link_padding_y }}px;
+    --knr-icon-size: {{ icon_size }}px;
+    --knr-mobile-menu-font-size: {{ mobile_menu_font_size }}px;
+    --knr-mobile-menu-font-weight: {{ mobile_menu_font_weight }};
+    --knr-mobile-menu-letter-spacing: {{ mobile_menu_letter_spacing }}px;
+    --knr-mobile-menu-text-transform: {{ mobile_menu_text_transform }};
+    --knr-mobile-menu-font-family: {{ mobile_menu_font_family }};
+    --knr-search-height: {{ search_height }}px;
+  }
+
+  .knr-header__main {
+    background-color: {{ header_bg }};
+    color: {{ header_text_color }};
+  }
+
+  .knr-header__menu-link {
+    color: {{ menu_link_color }};
+  }
+
+  .knr-header__menu-link:hover,
+  .knr-header__menu-link--active {
+    color: {{ header_hover_color }};
+  }
+
+  .knr-header__dropdown {
+    background-color: {{ dropdown_bg }};
+  }
+
+  .knr-header__dropdown-link {
+    color: {{ menu_link_color }};
+  }
+
+  .knr-header__dropdown-link:hover {
+    color: {{ header_hover_color }};
+    background-color: rgba(255,255,255,0.1);
+  }
+
+  .knr-header__action-btn {
+    color: {{ icon_color }};
+  }
+
+  .knr-header__action-btn:hover {
+    color: {{ header_hover_color }};
+  }
+
+  .knr-header__cart-count {
+    background-color: {{ cart_count_bg }};
+    color: {{ cart_count_text }};
+  }
+
+  .knr-header__hamburger {
+    color: {{ icon_color }};
+  }
+
+  .knr-mobile-drawer__panel {
+    background-color: {{ mobile_menu_bg }};
+    color: {{ header_text_color }};
+  }
+
+  .knr-search-overlay__content {
+    background-color: {{ mobile_menu_bg }};
+    color: {{ header_text_color }};
+  }
+
+  .knr-search-overlay__input-wrapper {
+    border-bottom-color: {{ header_text_color }};
+  }
+{%- endstyle -%}
+
+<header class="{{ header_classes }}">
+  {%- if enable_top_bar -%}
+    <div class="knr-top-bar">
+      <div class="knr-top-bar__text">
+        <svg class="knr-top-bar__clock" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 5.5V10L13 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        {{ top_bar_text }}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="knr-header__main">
+    <button class="knr-header__hamburger" aria-label="{{ 'accessibility.menu' | t }}" data-knr-drawer-toggle>
+      <svg viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M2 2H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M2 12H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="knr-header__logo">
+      <a href="{{ routes.root_url }}" class="knr-header__logo-link" aria-label="{{ 'general.store_name' | t }}">
+        {%- if logo != blank -%}
+          {%- assign logo_width_2x = logo_width | times: 2 -%}
+          {%- if logo.aspect_ratio != blank -%}
+            {%- assign logo_height = logo_width | divided_by: logo.aspect_ratio | round -%}
+            {%- assign logo_height_2x = logo_width_2x | divided_by: logo.aspect_ratio | round -%}
+          {%- endif -%}
+          <img
+            src="{{ logo | image_url: width: logo_width }}"
+            srcset="{{ logo | image_url: width: logo_width }} 1x, {{ logo | image_url: width: logo_width_2x }} 2x"
+            alt="{{ shop.name }}"
+            width="{{ logo_width }}"
+            {% if logo_height %}height="{{ logo_height }}"{% endif %}
+            loading="lazy"
+            style="width: {{ logo_width }}px;{% if logo.aspect_ratio == blank %} height: auto;{% endif %}"
+          >
+        {%- else -%}
+          <span class="knr-header__logo-text" style="font-size: {{ logo_width | divided_by: 6 }}px; font-weight: 700;">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <nav class="knr-header__nav" aria-label="{{ 'accessibility.header_navigation_label' | t }}">
+      <ul class="knr-header__menu" role="list">
+        {%- for link in linklists[menu].links -%}
+          <li class="knr-header__menu-item">
+            <a
+              href="{{ link.url }}"
+              class="knr-header__menu-link{% if link.current %} knr-header__menu-link--active{% endif %}"
+              {% if link.current %}aria-current="page"{% endif %}
+            >
+              {{ link.title | escape }}
+              {%- if link.links != blank -%}
+                <svg class="knr-header__menu-caret" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                  <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {%- endif -%}
+            </a>
+            {%- if link.links != blank -%}
+              <ul class="knr-header__dropdown" role="list">
+                {%- for childlink in link.links -%}
+                  <li class="knr-header__dropdown-item">
+                    <a
+                      href="{{ childlink.url }}"
+                      class="knr-header__dropdown-link{% if childlink.current %} knr-header__menu-link--active{% endif %}"
+                      {% if childlink.current %}aria-current="page"{% endif %}
+                    >
+                      {{ childlink.title | escape }}
+                    </a>
+                    {%- if childlink.links != blank -%}
+                      <ul class="knr-header__dropdown" role="list">
+                        {%- for grandchildlink in childlink.links -%}
+                          <li class="knr-header__dropdown-item">
+                            <a
+                              href="{{ grandchildlink.url }}"
+                              class="knr-header__dropdown-link{% if grandchildlink.current %} knr-header__menu-link--active{% endif %}"
+                              {% if grandchildlink.current %}aria-current="page"{% endif %}
+                            >
+                              {{ grandchildlink.title | escape }}
+                            </a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="knr-header__actions">
+      {%- if enable_location -%}
+        <button class="knr-header__action-btn" aria-label="Location" data-knr-location-toggle>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M7.99996 8.66666C9.10453 8.66666 9.99996 7.77123 9.99996 6.66667C9.99996 5.5621 9.10453 4.66667 7.99996 4.66667C6.89539 4.66667 5.99996 5.5621 5.99996 6.66667C5.99996 7.77123 6.89539 8.66666 7.99996 8.66666Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7.99996 14.6667C10.6666 12 13.3333 9.61218 13.3333 6.66667C13.3333 3.72115 10.9455 1.33333 7.99996 1.33333C5.05444 1.33333 2.66663 3.72115 2.66663 6.66667C2.66663 9.61218 5.33329 12 7.99996 14.6667Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      {%- endif -%}
+
+      {%- if enable_search -%}
+        <button class="knr-header__action-btn" aria-label="Rechercher" data-knr-search-toggle>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M14 14L11.1 11.1M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z" stroke="currentColor" stroke-linecap="square" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      {%- endif -%}
+
+      {%- if enable_account -%}
+        <a href="{{ routes.account_url }}" class="knr-header__action-btn knr-header__action-btn--account" aria-label="{{ 'accessibility.account' | t }}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M2.25 15C4.00184 13.1419 6.38026 12 9 12C11.6197 12 13.9982 13.1419 15.75 15M12.375 5.625C12.375 7.48896 10.864 9 9 9C7.13604 9 5.625 7.48896 5.625 5.625C5.625 3.76104 7.13604 2.25 9 2.25C10.864 2.25 12.375 3.76104 12.375 5.625Z" stroke="currentColor" stroke-linecap="square" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      {%- endif -%}
+
+      <a href="{{ routes.cart_url }}" class="knr-header__action-btn" aria-label="{{ 'accessibility.cart' | t }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M10.6667 4.66667C10.6667 5.37391 10.3857 6.05219 9.88562 6.55229C9.38552 7.05238 8.70724 7.33333 8 7.33333C7.29276 7.33333 6.61448 7.05238 6.11438 6.55229C5.61428 6.05219 5.33333 5.37391 5.33333 4.66667M2 2.71111L2 12.5333C2 13.2801 2 13.6534 2.14532 13.9387C2.27316 14.1895 2.47713 14.3935 2.72801 14.5213C3.01323 14.6667 3.3866 14.6667 4.13333 14.6667L11.8667 14.6667C12.6134 14.6667 12.9868 14.6667 13.272 14.5213C13.5229 14.3935 13.7268 14.1895 13.8547 13.9387C14 13.6534 14 13.2801 14 12.5333V2.71111C14 2.51459 14 2.41633 13.9728 2.33721C13.9227 2.19169 13.8083 2.07735 13.6628 2.02724C13.5837 2 13.4854 2 13.2889 2H2.71111C2.51459 2 2.41633 2 2.33722 2.02724C2.19169 2.07735 2.07735 2.19169 2.02724 2.33722C2 2.41633 2 2.51459 2 2.71111Z" stroke="currentColor" stroke-linecap="square" stroke-linejoin="round"/>
+        </svg>
+        {%- if enable_cart_count -%}
+          <span class="knr-header__cart-count" data-knr-cart-count>
+            <span>0</span>
+          </span>
+        {%- endif -%}
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div class="knr-mobile-drawer" data-knr-mobile-drawer role="dialog" aria-modal="true" aria-label="{{ 'accessibility.menu' | t }}">
+  <div class="knr-mobile-drawer__overlay" data-knr-drawer-close></div>
+  <div class="knr-mobile-drawer__panel">
+    <button class="knr-mobile-drawer__close" data-knr-drawer-close aria-label="{{ 'actions.close' | t }}">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <nav aria-label="{{ 'accessibility.header_navigation_label' | t }}">
+      <ul class="knr-mobile-drawer__menu" role="list">
+        {%- for link in linklists[menu].links -%}
+          <li class="knr-mobile-drawer__menu-item">
+            {%- if link.links != blank -%}
+              <div class="knr-mobile-drawer__menu-link">
+                <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
+                  {{ link.title | escape }}
+                </a>
+                <button class="knr-mobile-drawer__submenu-toggle" aria-label="{{ 'accessibility.submenu' | t }}" data-knr-submenu-toggle>
+                  <svg viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                    <path d="M3.5 2L6.5 5L3.5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+              <ul class="knr-mobile-drawer__submenu" role="list">
+                {%- for childlink in link.links -%}
+                  <li>
+                    <a href="{{ childlink.url }}" class="knr-mobile-drawer__submenu-link"{% if childlink.current %} aria-current="page"{% endif %}>
+                      {{ childlink.title | escape }}
+                    </a>
+                    {%- if childlink.links != blank -%}
+                      <ul class="knr-mobile-drawer__submenu" role="list" style="padding-left: 1rem;">
+                        {%- for grandchildlink in childlink.links -%}
+                          <li>
+                            <a href="{{ grandchildlink.url }}" class="knr-mobile-drawer__submenu-link"{% if grandchildlink.current %} aria-current="page"{% endif %}>
+                              {{ grandchildlink.title | escape }}
+                            </a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              <a href="{{ link.url }}" class="knr-mobile-drawer__menu-link"{% if link.current %} aria-current="page"{% endif %}>
+                {{ link.title | escape }}
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- Search Overlay -->
+<div class="knr-search-overlay" data-knr-search-overlay role="dialog" aria-modal="true" aria-label="Rechercher">
+  <div class="knr-search-overlay__bar" style="height: {{ search_height }}px;">
+    <div class="knr-search-overlay__inner">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="knr-search-overlay__form">
+        <div class="knr-search-overlay__input-wrapper">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="4.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12.5 12.5L16.25 16.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input
+            class="knr-search-overlay__input"
+            type="search"
+            name="q"
+            placeholder="Rechercher"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          >
+        </div>
+        <button type="button" class="knr-search-overlay__close" data-knr-search-close aria-label="{{ 'actions.close' | t }}">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+  <div class="knr-search-overlay__backdrop" data-knr-search-close></div>
+</div>
+
+<script>
+  (function() {
+    const drawer = document.querySelector('[data-knr-mobile-drawer]');
+    const drawerToggle = document.querySelector('[data-knr-drawer-toggle]');
+    const drawerClose = document.querySelectorAll('[data-knr-drawer-close]');
+    const searchOverlay = document.querySelector('[data-knr-search-overlay]');
+    const searchToggle = document.querySelector('[data-knr-search-toggle]');
+    const searchClose = document.querySelectorAll('[data-knr-search-close]');
+    const submenuToggles = document.querySelectorAll('[data-knr-submenu-toggle]');
+    const cartCount = document.querySelector('[data-knr-cart-count]');
+
+    {% if enable_cart_count %}
+      function updateCartCount() {
+        fetch('/cart.js').then(function(r) { if (!r.ok) throw new Error(); return r.json(); }).then(function(cart) {
+          if (cartCount) cartCount.querySelector('span').textContent = cart.item_count || 0;
+        }).catch(function() {});
+      }
+      updateCartCount();
+      document.addEventListener('cart:updated', updateCartCount);
+      document.addEventListener('CartLinesUpdateEvent', updateCartCount);
+    {% endif %}
+
+    if (drawerToggle) {
+      drawerToggle.addEventListener('click', function() {
+        drawer.classList.add('knr-mobile-drawer--open');
+        document.body.style.overflow = 'hidden';
+        const firstLink = drawer.querySelector('a, button');
+        if (firstLink) setTimeout(function() { firstLink.focus(); }, 100);
+      });
+    }
+
+    drawerClose.forEach(function(el) {
+      el.addEventListener('click', function() {
+        drawer.classList.remove('knr-mobile-drawer--open');
+        document.body.style.overflow = '';
+        if (drawerToggle) drawerToggle.focus();
+      });
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && drawer.classList.contains('knr-mobile-drawer--open')) {
+        drawer.classList.remove('knr-mobile-drawer--open');
+        document.body.style.overflow = '';
+        if (drawerToggle) drawerToggle.focus();
+      }
+      if (e.key === 'Escape' && searchOverlay.classList.contains('knr-search-overlay--open')) {
+        searchOverlay.classList.remove('knr-search-overlay--open');
+        if (searchToggle) searchToggle.focus();
+      }
+    });
+
+    drawer.addEventListener('keydown', function(e) {
+      if (e.key === 'Tab') {
+        const focusable = drawer.querySelectorAll('a, button, input, [tabindex]:not([tabindex="-1"])');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    {% if enable_search %}
+      if (searchToggle) {
+        searchToggle.addEventListener('click', function() {
+          searchOverlay.classList.add('knr-search-overlay--open');
+          const input = searchOverlay.querySelector('input');
+          setTimeout(function() { input.focus(); }, 100);
+        });
+      }
+
+      searchClose.forEach(function(el) {
+        el.addEventListener('click', function() {
+          searchOverlay.classList.remove('knr-search-overlay--open');
+          if (searchToggle) searchToggle.focus();
+        });
+      });
+    {% endif %}
+
+    submenuToggles.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const submenu = this.closest('.knr-mobile-drawer__menu-item').querySelector('.knr-mobile-drawer__submenu');
+        this.classList.toggle('knr-mobile-drawer__submenu-toggle--open');
+        if (submenu) submenu.classList.toggle('knr-mobile-drawer__submenu--open');
+      });
+    });
+
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "KNR Header",
+  "class": "knr-header-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Top Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_top_bar",
+      "label": "Enable Top Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "top_bar_text",
+      "label": "Top Bar Text",
+      "default": "Livraison estimée sous 48h consécutive"
+    },
+    {
+      "type": "color",
+      "id": "top_bar_bg",
+      "label": "Top Bar Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "top_bar_text_color",
+      "label": "Top Bar Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "top_bar_height",
+      "label": "Top Bar Height",
+      "min": 28,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "top_bar_font_size",
+      "label": "Top Bar Font Size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "select",
+      "id": "top_bar_font_family",
+      "label": "Top Bar Font Family",
+      "options": [
+        { "value": "inherit", "label": "Theme Default" },
+        { "value": "Arial, sans-serif", "label": "Arial" },
+        { "value": "Georgia, serif", "label": "Georgia" },
+        { "value": "Helvetica, sans-serif", "label": "Helvetica" },
+        { "value": "'Times New Roman', serif", "label": "Times New Roman" },
+        { "value": "Verdana, sans-serif", "label": "Verdana" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_header",
+      "label": "Transparent Header",
+      "default": false,
+      "info": "Header will be positioned absolutely over the page content"
+    },
+    {
+      "type": "color",
+      "id": "header_bg",
+      "label": "Header Background Color",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "header_text_color",
+      "label": "Header Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "header_hover_color",
+      "label": "Header Hover Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "header_height",
+      "label": "Header Height",
+      "min": 50,
+      "max": 120,
+      "step": 1,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "transition_speed",
+      "label": "Transition Speed",
+      "min": 0.1,
+      "max": 1.0,
+      "step": 0.1,
+      "unit": "s",
+      "default": 0.3
+    },
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo Width",
+      "min": 50,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Navigation Menu Links"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "color",
+      "id": "menu_link_color",
+      "label": "Menu Link Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "menu_font_size",
+      "label": "Menu Font Size",
+      "min": 11,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "menu_font_weight",
+      "label": "Menu Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "range",
+      "id": "menu_letter_spacing",
+      "label": "Menu Letter Spacing",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "menu_text_transform",
+      "label": "Menu Text Transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "menu_font_family",
+      "label": "Menu Font Family",
+      "options": [
+        { "value": "inherit", "label": "Theme Default" },
+        { "value": "Arial, sans-serif", "label": "Arial" },
+        { "value": "Georgia, serif", "label": "Georgia" },
+        { "value": "Helvetica, sans-serif", "label": "Helvetica" },
+        { "value": "'Times New Roman', serif", "label": "Times New Roman" },
+        { "value": "Verdana, sans-serif", "label": "Verdana" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "menu_gap",
+      "label": "Menu Items Gap",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "menu_link_padding_x",
+      "label": "Menu Link Padding (Horizontal)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "menu_link_padding_y",
+      "label": "Menu Link Padding (Vertical)",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Dropdown Menu"
+    },
+    {
+      "type": "color",
+      "id": "dropdown_bg",
+      "label": "Dropdown Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "dropdown_font_size",
+      "label": "Dropdown Font Size",
+      "min": 11,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "dropdown_font_weight",
+      "label": "Dropdown Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "dropdown_letter_spacing",
+      "label": "Dropdown Letter Spacing",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "dropdown_text_transform",
+      "label": "Dropdown Text Transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "dropdown_font_family",
+      "label": "Dropdown Font Family",
+      "options": [
+        { "value": "inherit", "label": "Theme Default" },
+        { "value": "Arial, sans-serif", "label": "Arial" },
+        { "value": "Georgia, serif", "label": "Georgia" },
+        { "value": "Helvetica, sans-serif", "label": "Helvetica" },
+        { "value": "'Times New Roman', serif", "label": "Times New Roman" },
+        { "value": "Verdana, sans-serif", "label": "Verdana" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "dropdown_border_radius",
+      "label": "Dropdown Border Radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "dropdown_link_padding_x",
+      "label": "Dropdown Link Padding (Horizontal)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "dropdown_link_padding_y",
+      "label": "Dropdown Link Padding (Vertical)",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Icons"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon Size",
+      "min": 14,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "label": "Enable Search Icon",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "search_height",
+      "label": "Search Bar Height (px)",
+      "min": 60,
+      "max": 160,
+      "step": 5,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_account",
+      "label": "Enable Account Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_cart_count",
+      "label": "Enable Cart Count",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "cart_count_bg",
+      "label": "Cart Count Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "cart_count_text",
+      "label": "Cart Count Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_location",
+      "label": "Enable Location Icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Mobile Menu"
+    },
+    {
+      "type": "color",
+      "id": "mobile_menu_bg",
+      "label": "Mobile Menu Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "mobile_menu_font_size",
+      "label": "Mobile Menu Font Size",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "mobile_menu_font_weight",
+      "label": "Mobile Menu Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "range",
+      "id": "mobile_menu_letter_spacing",
+      "label": "Mobile Menu Letter Spacing",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "mobile_menu_text_transform",
+      "label": "Mobile Menu Text Transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "mobile_menu_font_family",
+      "label": "Mobile Menu Font Family",
+      "options": [
+        { "value": "inherit", "label": "Theme Default" },
+        { "value": "Arial, sans-serif", "label": "Arial" },
+        { "value": "Georgia, serif", "label": "Georgia" },
+        { "value": "Helvetica, sans-serif", "label": "Helvetica" },
+        { "value": "'Times New Roman', serif", "label": "Times New Roman" },
+        { "value": "Verdana, sans-serif", "label": "Verdana" }
+      ],
+      "default": "inherit"
+    },
+  ],
+  "presets": [
+    {
+      "name": "KNR Header",
+      "settings": {
+        "enable_top_bar": true,
+        "top_bar_text": "Livraison estimée sous 48h consécutive",
+        "top_bar_bg": "#000000",
+        "top_bar_text_color": "#ffffff",
+        "top_bar_height": 36,
+        "top_bar_font_size": 13,
+        "top_bar_font_family": "inherit",
+        "transparent_header": false,
+        "header_bg": "rgba(0,0,0,0)",
+        "header_text_color": "#ffffff",
+        "header_hover_color": "#000000",
+        "header_height": 80,
+        "transition_speed": 0.3,
+        "logo_width": 150,
+        "menu": "main-menu",
+        "menu_link_color": "#ffffff",
+        "menu_font_size": 14,
+        "menu_font_weight": "500",
+        "menu_letter_spacing": 0,
+        "menu_text_transform": "none",
+        "menu_font_family": "inherit",
+        "menu_gap": 0,
+        "menu_link_padding_x": 16,
+        "menu_link_padding_y": 12,
+        "dropdown_bg": "#000000",
+        "dropdown_font_size": 14,
+        "dropdown_font_weight": "400",
+        "dropdown_letter_spacing": 0,
+        "dropdown_text_transform": "none",
+        "dropdown_font_family": "inherit",
+        "dropdown_border_radius": 4,
+        "dropdown_link_padding_x": 20,
+        "dropdown_link_padding_y": 8,
+        "icon_color": "#ffffff",
+        "icon_size": 20,
+        "enable_search": true,
+        "search_height": 100,
+        "enable_account": true,
+        "enable_cart_count": true,
+        "cart_count_bg": "#ffffff",
+        "cart_count_text": "#000000",
+        "enable_location": true,
+        "mobile_menu_bg": "#000000",
+        "mobile_menu_font_size": 16,
+        "mobile_menu_font_weight": "500",
+        "mobile_menu_letter_spacing": 0,
+        "mobile_menu_text_transform": "none",
+        "mobile_menu_font_family": "inherit",
+
+      }
+    }
+  ]
+}
+{% endschema %}
