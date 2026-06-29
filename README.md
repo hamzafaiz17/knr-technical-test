@@ -750,12 +750,6 @@ This project demonstrates a production-quality Shopify implementation from Figma
 
 The result is a theme that is both visually faithful to the design and architecturally sound for long-term maintenance and extension.
 
----
-
-**Built by Hamza Faiz**
-
----
-
 # KNR Test 2 – Gamified Cart Drawer
 
 A fully gamified cart drawer that adds **progressive rewards** — a free-shipping progress bar, free samples (up to 5), and a free gift at a spend threshold — to drive AOV and engagement. All copy, thresholds, and variant IDs are configurable via **Theme Editor > KNR Cart Drawer** (37 settings).
@@ -799,3 +793,9 @@ A fully gamified cart drawer that adds **progressive rewards** — a free-shippi
 - **Concurrency safety** — A client-side `isMutatingSamples` flag prevents the sample module from re-rendering while an AJAX mutation is in flight.
 - **Badge DOM safety** — The badge update function (`assets/knr-cart.js`) checks for a child `<span>` before setting `textContent`, preserving any inner structure.
 - **Free shipping via Shopify native rules** — The progress bar is purely a visual engagement tool. Actual free shipping is applied at checkout by Shopify's own shipping engine (price-based rate in Settings → Shipping and delivery). This avoids custom discount logic and keeps checkout reliable.
+
+---
+
+**Built by Hamza Faiz**
+
+---
