@@ -783,9 +783,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function dispatchCartUpdate() {
     fetchCart().then(function(cart) {
-      document.dispatchEvent(new CustomEvent('cart:updated', { detail: cart }));
-      var count = document.querySelector('[data-knr-cart-count] span');
-      if (count) count.textContent = cart.item_count;
+      document.dispatchEvent(new CustomEvent('cart-lines-update', { detail: { cart: cart } }));
     }).catch(function() {});
   }
 
@@ -831,7 +829,6 @@ document.addEventListener('DOMContentLoaded', function() {
         .then(function(added) {
           btn.textContent = '\u2713 Ajout\u00e9';
           dispatchCartUpdate();
-          showCartToast(added.title);
           setTimeout(function() { btn.textContent = orig; btn.disabled = false; }, 2500);
         })
         .catch(function() {
@@ -860,7 +857,6 @@ document.addEventListener('DOMContentLoaded', function() {
           .then(function(r) { if (!r.ok) throw new Error(); return r.json(); })
           .then(function(added) {
             dispatchCartUpdate();
-            showCartToast(added.title);
             setTimeout(function() { btn.innerHTML = orig; btn.disabled = false; }, 2000);
           })
           .catch(function() {

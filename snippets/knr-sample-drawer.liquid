@@ -1,0 +1,66 @@
+{% comment %}
+  Sample module inside the cart drawer.
+  Parameters: max_samples (int), sample_collection (string handle)
+{% endcomment %}
+
+{%- liquid
+  assign max_samples = max_samples | default: 3
+  assign sample_collection = sample_collection | default: "sample"
+-%}
+
+<div class="knr-samples" data-knr-samples style="display:none">
+  <h3 class="knr-samples__title">Choisissez vos échantillons offerts</h3>
+  <p class="knr-samples__subtitle" data-knr-samples-subtitle>3 échantillons offerts.</p>
+  <div class="knr-samples__slots-row">
+    <div class="knr-samples__slots" data-knr-slots>
+      {%- for i in (1..max_samples) -%}
+        <div class="knr-samples__slot" data-slot="{{ i | minus: 1 }}"></div>
+      {%- endfor -%}
+    </div>
+    <button class="knr-samples__cta" data-knr-samples-cta>Choisir</button>
+  </div>
+</div>
+
+<div class="knr-sample-drawer" data-knr-sample-drawer aria-hidden="true">
+  <div class="knr-sample-drawer__header">
+    <button class="knr-sample-drawer__back" data-knr-sample-back aria-label="Retour au panier">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M13 4L7 10L13 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Echantillons</span>
+    </button>
+    <span class="knr-sample-drawer__counter" data-knr-sample-counter>0/{{ max_samples }}</span>
+  </div>
+  <div class="knr-sample-drawer__inner">
+    <div class="knr-sample-drawer__grid" data-knr-sample-grid></div>
+    <div class="knr-sample-drawer__footer">
+      <button class="knr-sample-drawer__confirm" data-knr-sample-confirm>
+        Valider votre choix&nbsp;|&nbsp;<span data-knr-confirm-counter>0/{{ max_samples }}</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" data-knr-sample-products>
+[
+  {%- assign sample_col = collections[sample_collection] -%}
+  {%- if sample_col != blank -%}
+    {%- for product in sample_col.products limit: 20 -%}
+      {%- assign prod_image = product.featured_image -%}
+      {%- if product.variants.size > 0 -%}
+        {%- assign first_variant = product.variants.first -%}
+        {%- if first_variant.image != blank -%}
+          {%- assign prod_image = first_variant.image -%}
+        {%- endif -%}
+      {%- endif -%}
+      {
+        "id": {{ product.variants.first.id }},
+        "title": {{ product.variants.first.title | json }},
+        "product_title": {{ product.title | json }},
+        "image": "{{ prod_image | image_url: width: 200 }}",
+        "price": {{ product.variants.first.price | json }}
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  {%- endif -%}
+]
+</script>

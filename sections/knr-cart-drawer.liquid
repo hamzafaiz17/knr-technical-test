@@ -1,0 +1,66 @@
+{% comment %}
+  KNR Cart Drawer — Reads from Theme Settings (settings_schema.json).
+  All settings live under Settings > KNR Cart Drawer.
+{% endcomment %}
+
+{%- liquid
+  assign t1 = settings.knr_threshold_shipping | times: 100
+  assign t2 = settings.knr_threshold_samples | times: 100
+  assign t3 = settings.knr_threshold_gift | times: 100
+-%}
+
+{% render 'knr-cart-drawer-render',
+  t1: t1,
+  t2: t2,
+  t3: t3,
+  msg1: settings.knr_msg_below_shipping,
+  msg2: settings.knr_msg_below_samples,
+  msg3: settings.knr_msg_below_gift,
+  msg4: settings.knr_msg_all_unlocked,
+  free_gift_variant_id: settings.knr_free_gift_variant_id,
+  gift_threshold: t3,
+  max_samples: settings.knr_max_samples,
+  threshold_samples: t2,
+  sample_collection: settings.knr_sample_collection,
+  drawer_width: settings.knr_drawer_width,
+  drawer_bg: settings.knr_drawer_bg,
+  overlay_opacity: settings.knr_overlay_opacity,
+  color_text: settings.knr_color_text,
+  color_text_dark: settings.knr_color_text_dark,
+  color_text_muted: settings.knr_color_text_muted,
+  color_track: settings.knr_color_track,
+  color_banner_bg: settings.knr_color_banner_bg,
+  color_accent: settings.knr_color_accent,
+  cta_bg: settings.knr_cta_bg,
+  cta_color: settings.knr_cta_color,
+  cta_hover_bg: settings.knr_cta_hover_bg,
+  cta_radius: settings.knr_cta_radius,
+  header_badge_bg: settings.knr_header_badge_bg,
+  header_badge_color: settings.knr_header_badge_color,
+  header_badge_border: settings.knr_header_badge_border,
+  progress_fill_color: settings.knr_progress_fill_color,
+  progress_bar_height: settings.knr_progress_bar_height,
+  item_image_size: settings.knr_item_image_size,
+  star_filled_color: settings.knr_star_filled_color,
+  star_empty_color: settings.knr_star_empty_color,
+  sample_drawer_width: settings.knr_sample_drawer_width,
+  sample_slot_border_color: settings.knr_sample_slot_border_color,
+  sample_slot_size: settings.knr_sample_slot_size,
+  sample_grid_columns: settings.knr_sample_grid_columns,
+  sample_confirm_bg: settings.knr_sample_confirm_bg,
+  sample_confirm_color: settings.knr_sample_confirm_color,
+  sample_confirm_hover_bg: settings.knr_sample_confirm_hover_bg
+%}
+
+{% schema %}
+{
+  "name": "KNR Cart Drawer",
+  "class": "knr-cart-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "KNR Cart Drawer"
+    }
+  ]
+}
+{% endschema %}

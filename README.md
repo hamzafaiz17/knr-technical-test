@@ -49,6 +49,8 @@ knr-technical-test/
 ├── assets/
 │   ├── knr-style.css          # All KNR section styles (4363 lines)
 │   ├── knr-script.js          # All KNR JavaScript (1329 lines)
+│   ├── knr-cart.css           # Cart drawer styles
+│   ├── knr-cart.js            # Cart drawer JavaScript
 │   ├── base.css               # Horizon base styles
 │   ├── theme.js               # Horizon JS modules
 │   └── *.svg                  # Icon assets
@@ -67,6 +69,7 @@ knr-technical-test/
 │   ├── knr-product-sidebar.liquid  # Product info, variants, upsell, tabs
 │   ├── knr-product-reviews.liquid  # Full review system from metafields
 │   ├── knr-before-after.liquid     # Before/after image comparison slider
+│   ├── knr-cart-drawer.liquid      # Cart drawer section with progress bar, samples, gift
 │   ├── knr-faq.liquid              # FAQ accordion from metafields
 │   ├── knr-how-to-use.liquid       # Steps section with grid/slider
 │   ├── knr-latest-news.liquid      # Blog posts with tag filtering
@@ -82,6 +85,13 @@ knr-technical-test/
 │   ├── color-palette.liquid   # Dynamic colour system
 │   ├── product-card.liquid    # Reusable product card
 │   ├── knr-review-card.liquid # Review display card
+│   ├── knr-cart-drawer-render.liquid  # Cart drawer wrapper
+│   ├── knr-cart-drawer-progress.liquid # Free shipping progress bar
+│   ├── knr-sample-drawer.liquid       # Sample selection drawer
+│   ├── knr-cart-item.liquid           # Cart line item render
+│   ├── knr-icon-gift.liquid           # Gift icon SVG
+│   ├── knr-icon-sample.liquid         # Sample icon SVG
+│   ├── knr-icon-shipping.liquid       # Shipping icon SVG
 │   ├── icon-facebook.liquid   # Social icon SVGs
 │   ├── icon-instagram.liquid
 │   ├── icon-tiktok.liquid
@@ -743,3 +753,49 @@ The result is a theme that is both visually faithful to the design and architect
 ---
 
 **Built by Hamza Faiz**
+
+---
+
+# KNR Test 2 – Gamified Cart Drawer
+
+A fully gamified cart drawer that adds **progressive rewards** — a free-shipping progress bar, free samples (up to 5), and a free gift at a spend threshold — to drive AOV and engagement. All copy, thresholds, and variant IDs are configurable via **Theme Editor > KNR Cart Drawer** (37 settings).
+
+## Key Features
+
+- **Free Shipping Progress Bar** — Animated bar with tiered thresholds, configurable messages, and dynamic remaining-amount display. Actual free shipping is enforced at checkout via **Shopify native shipping settings** (Settings → Shipping and delivery → price-based rate). The progress bar threshold (`knr_threshold_shipping`) must match the Shopify admin free-shipping minimum for a consistent customer experience.
+- **Free Samples** — Slide-out drawer with product cards; quantity limit (1–5) configurable via Theme Editor. Uses AJAX to add/remove from cart.
+- **Free Gift** — Auto-added/removed via AJAX when cart subtotal crosses a configurable threshold. Variant ID is set in Theme Editor.
+- **Cart Item Reviews** — Star-rating display (from metafields) shown directly on each cart line item. Built from `cart.items` only — no full-catalog pagination.
+- **Badge Count** — Live cart badge updates with correct DOM targeting (`span`-safe).
+- **Full AJAX** — All interactions use Shopify's `/cart/add.js`, `/cart/change.js`, and `/cart/update.js` for a seamless, no-reload experience.
+
+## New Files
+
+| File | Purpose |
+|---|---|
+| `sections/knr-cart-drawer.liquid` | Section definition, schema with 37 settings, theme app extension integration |
+| `snippets/knr-cart-drawer-render.liquid` | Renders progress bar, sample drawer, gift notification, cart items (with reviews), and totals |
+| `snippets/knr-cart-drawer-progress.liquid` | Progress bar HTML + tiered messages |
+| `snippets/knr-sample-drawer.liquid` | Sample product selection — dynamic slot rendering |
+| `snippets/knr-cart-item.liquid` | Single cart line item with image, title, variant, price, quantity controls, metafield star ratings |
+| `snippets/knr-icon-gift.liquid` | Gift SVG icon |
+| `snippets/knr-icon-sample.liquid` | Sample SVG icon |
+| `snippets/knr-icon-shipping.liquid` | Shipping SVG icon |
+| `assets/knr-cart.css` | Cart drawer and sample drawer styles |
+| `assets/knr-cart.js` | All AJAX cart logic, badge updates, progress bar animation, sample selection, gift auto-add/remove |
+
+## Modified Files
+
+| File | Change |
+|---|---|
+| `layout/theme.liquid` | Added `{% render 'knr-cart-drawer-render' %}` with 37 `settings.knr_*` parameters; included `knr-cart.css` and `knr-cart.js` |
+| `config/settings_schema.json` | Added `KNR Cart Drawer` settings block |
+
+## Architecture Notes
+
+- **Theme Editor as source of truth** — All 37 configurable values (thresholds, copy, variant IDs, toggles) are read from `settings.knr_*` at render time; zero hardcoded values.
+- **Dynamic sample slots** — The sample drawer renders exactly `max_samples` slots (default 3) via Liquid `for` loop, not hardcoded divs.
+- **Review map from cart** — The review-rating lookup is built by iterating `cart.items` only, avoiding full-catalog pagination that would tank page load.
+- **Concurrency safety** — A client-side `isMutatingSamples` flag prevents the sample module from re-rendering while an AJAX mutation is in flight.
+- **Badge DOM safety** — The badge update function (`assets/knr-cart.js`) checks for a child `<span>` before setting `textContent`, preserving any inner structure.
+- **Free shipping via Shopify native rules** — The progress bar is purely a visual engagement tool. Actual free shipping is applied at checkout by Shopify's own shipping engine (price-based rate in Settings → Shipping and delivery). This avoids custom discount logic and keeps checkout reliable.

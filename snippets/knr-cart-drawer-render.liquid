@@ -1,0 +1,166 @@
+{% comment %}
+  MD Cart Drawer — Main render snippet.
+  Parameters:
+    t1, t2, t3 — thresholds in cents
+    msg1, msg2, msg3, msg4 — messages
+    free_gift_variant_id — variant ID string
+    gift_threshold — threshold in cents
+    max_samples — integer
+    threshold_samples — cents
+    sample_collection — collection handle string
+    drawer_width, drawer_bg, overlay_opacity — panel style
+    color_text, color_text_dark, color_text_muted, color_track, color_banner_bg, color_accent — colors
+    cta_bg, cta_color, cta_hover_bg, cta_radius — CTA button
+    header_badge_bg, header_badge_color, header_badge_border — header badge
+    progress_fill_color, progress_bar_height — progress bar
+    item_image_size, star_filled_color, star_empty_color — cart items
+    sample_drawer_width, sample_slot_border_color, sample_slot_size, sample_grid_columns, sample_confirm_bg, sample_confirm_color, sample_confirm_hover_bg — sample drawer
+{% endcomment %}
+
+{%- liquid
+  assign t1 = t1 | default: 5000
+  assign t2 = t2 | default: 7500
+  assign t3 = t3 | default: 10000
+  assign msg1 = msg1 | default: "Plus que {amount}€ pour bénéficier de la livraison offerte."
+  assign msg2 = msg2 | default: "Plus que {amount}€ pour être éligible à 3 échantillons offerts."
+  assign msg3 = msg3 | default: "Plus que {amount}€ pour bénéficier d'un produit gratuit."
+  assign msg4 = msg4 | default: "Bravo, vous bénéficiez de tous vos cadeaux !"
+  assign free_gift_variant_id = free_gift_variant_id | default: "0"
+  assign gift_threshold = gift_threshold | default: 10000
+  assign max_samples = max_samples | default: 3
+  assign threshold_samples = threshold_samples | default: 7500
+  assign sample_collection = sample_collection | default: "echantillons-offerts"
+
+  assign drawer_width = drawer_width | default: 500
+  assign drawer_bg = drawer_bg | default: "#ffffff"
+  assign overlay_opacity = overlay_opacity | default: 40
+  assign color_text = color_text | default: "#4A4A4A"
+  assign color_text_dark = color_text_dark | default: "#1A1A1A"
+  assign color_text_muted = color_text_muted | default: "#7A7A7A"
+  assign color_track = color_track | default: "#D3D3D3"
+  assign color_banner_bg = color_banner_bg | default: "#F6F8F4"
+  assign color_accent = color_accent | default: "#DCD7CA"
+  assign cta_bg = cta_bg | default: "#1A1A1A"
+  assign cta_color = cta_color | default: "#ffffff"
+  assign cta_hover_bg = cta_hover_bg | default: "#333333"
+  assign cta_radius = cta_radius | default: 0
+  assign header_badge_bg = header_badge_bg | default: "#DCD7CA"
+  assign header_badge_color = header_badge_color | default: "#000000"
+  assign header_badge_border = header_badge_border | default: "#000000"
+  assign progress_fill_color = progress_fill_color | default: "#DCD7CA"
+  assign progress_bar_height = progress_bar_height | default: 5
+  assign item_image_size = item_image_size | default: 72
+  assign star_filled_color = star_filled_color | default: "#000000"
+  assign star_empty_color = star_empty_color | default: "#CCCCCC"
+  assign sample_drawer_width = sample_drawer_width | default: 500
+  assign sample_slot_border_color = sample_slot_border_color | default: "#C8C8C8"
+  assign sample_slot_size = sample_slot_size | default: 40
+  assign sample_grid_columns = sample_grid_columns | default: 3
+  assign sample_confirm_bg = sample_confirm_bg | default: "#1A1A1A"
+  assign sample_confirm_color = sample_confirm_color | default: "#ffffff"
+  assign sample_confirm_hover_bg = sample_confirm_hover_bg | default: "#333333"
+
+  assign overlay_opacity_calc = overlay_opacity | times: 0.01
+-%}
+
+{%- comment -%} Build review data map: product_id → {rating, count} for cart items only {%- endcomment -%}
+{%- liquid
+  assign review_entries = ''
+  for item in cart.items
+    assign prod_id = item.product_id
+    assign prod_reviews = item.product.metafields.custom.reviews.value
+    if prod_reviews == blank
+      assign prod_reviews = item.product.metafields.custom.reviews
+    endif
+    assign total_reviews = prod_reviews | size
+    assign sum_ratings = 0
+    for review in prod_reviews
+      assign r = review.rating | default: 0
+      assign sum_ratings = sum_ratings | plus: r
+    endfor
+    if total_reviews > 0
+      assign avg_rating = sum_ratings | times: 1.0 | divided_by: total_reviews | round: 1
+    else
+      assign avg_rating = 0
+    endif
+    unless review_entries == ''
+      assign review_entries = review_entries | append: ','
+    endunless
+    assign entry = '"' | append: prod_id | append: '":{"r":' | append: avg_rating | append: ',"c":' | append: total_reviews | append: '}'
+    assign review_entries = review_entries | append: entry
+  endfor
+-%}
+
+<div
+  class="knr-cart-drawer"
+  data-knr-cart-drawer
+  data-t1="{{ t1 }}"
+  data-t2="{{ t2 }}"
+  data-t3="{{ t3 }}"
+  data-msg1="{{ msg1 | escape }}"
+  data-msg2="{{ msg2 | escape }}"
+  data-msg3="{{ msg3 | escape }}"
+  data-msg4="{{ msg4 | escape }}"
+  data-free-variant-id="{{ free_gift_variant_id }}"
+  data-gift-threshold="{{ gift_threshold }}"
+  data-max-samples="{{ max_samples }}"
+  data-threshold-samples="{{ threshold_samples }}"
+  data-sample-collection="{{ sample_collection }}"
+  data-star-filled="{{ star_filled_color }}"
+  data-star-empty="{{ star_empty_color }}"
+  data-sample-grid-cols="{{ sample_grid_columns }}"
+  style="--knr-drawer-width: {{ drawer_width }}px; --knr-drawer-bg: {{ drawer_bg }}; --knr-overlay-opacity: {{ overlay_opacity_calc }}; --knr-text: {{ color_text }}; --knr-text-dark: {{ color_text_dark }}; --knr-text-muted: {{ color_text_muted }}; --knr-track: {{ color_track }}; --knr-banner-bg: {{ color_banner_bg }}; --knr-accent: {{ color_accent }}; --knr-cta-bg: {{ cta_bg }}; --knr-cta-color: {{ cta_color }}; --knr-cta-hover-bg: {{ cta_hover_bg }}; --knr-cta-radius: {{ cta_radius }}px; --knr-badge-bg: {{ header_badge_bg }}; --knr-badge-color: {{ header_badge_color }}; --knr-badge-border: {{ header_badge_border }}; --knr-progress-fill: {{ progress_fill_color }}; --knr-progress-height: {{ progress_bar_height }}px; --knr-item-img-size: {{ item_image_size }}px; --knr-star-filled: {{ star_filled_color }}; --knr-star-empty: {{ star_empty_color }}; --knr-sample-drawer-width: {{ sample_drawer_width }}px; --knr-slot-border: {{ sample_slot_border_color }}; --knr-slot-size: {{ sample_slot_size }}px; --knr-sample-grid-cols: {{ sample_grid_columns }}; --knr-confirm-bg: {{ sample_confirm_bg }}; --knr-confirm-color: {{ sample_confirm_color }}; --knr-confirm-hover-bg: {{ sample_confirm_hover_bg }};"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Votre panier"
+  aria-hidden="true"
+>
+  <script type="application/json" data-knr-review-map>{ {{ review_entries }} }</script>
+  <div class="knr-cart-drawer__overlay" data-knr-cart-overlay></div>
+
+  <div class="knr-cart-drawer__panel">
+    <div class="knr-cart-drawer__loading" data-knr-cart-loading>
+      <div class="knr-spinner"></div>
+    </div>
+    <div class="knr-cart-drawer__header">
+      <div class="knr-cart-drawer__title-wrap">
+        <span class="knr-cart-drawer__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 6H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="knr-cart-drawer__badge" data-knr-drawer-cart-count>0</span>
+        </span>
+        <h2 class="knr-cart-drawer__title">Votre panier</h2>
+      </div>
+      <button class="knr-cart-drawer__close" data-knr-cart-close aria-label="Fermer le panier">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="knr-cart-drawer__scroll" data-knr-cart-scroll>
+      {% render 'knr-cart-drawer-progress' %}
+
+      <div class="knr-cart-drawer__items" data-knr-cart-items>
+        <div class="knr-cart-drawer__empty" data-knr-cart-empty>
+          <p>Votre panier est vide.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="knr-cart-drawer__bottom">
+      {% render 'knr-sample-drawer', max_samples: max_samples, sample_collection: sample_collection %}
+
+      <div class="knr-cart-drawer__footer">
+        <a href="{{ routes.cart_url }}" class="knr-cart-drawer__cta" data-knr-cart-cta>
+          Voir mon panier&nbsp;|&nbsp;<span data-knr-cart-total>0,00&euro;</span>
+        </a>
+        <p class="knr-cart-drawer__legal">Les frais de livraison et les codes promo sont calculés à la validation.</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+{% comment %}
+  Progress bar — segment-based layout:
+  [bar1] [circle1] [bar2] [circle2] [bar3] [circle3] [bar4]
+{% endcomment %}
+
+<div class="knr-progress" data-knr-progress>
+  <p class="knr-progress__message" data-knr-progress-msg></p>
+  <div class="knr-progress__row">
+    <div class="knr-progress__segment" data-segment="1">
+      <div class="knr-progress__bar">
+        <div class="knr-progress__fill" data-knr-fill-1></div>
+      </div>
+    </div>
+    <div class="knr-progress__milestone" data-milestone="1">
+      {%- render 'knr-icon-shipping' -%}
+      <span class="knr-progress__label">Livraison offerte</span>
+    </div>
+    <div class="knr-progress__segment" data-segment="2">
+      <div class="knr-progress__bar">
+        <div class="knr-progress__fill" data-knr-fill-2></div>
+      </div>
+    </div>
+    <div class="knr-progress__milestone" data-milestone="2">
+      {%- render 'knr-icon-sample' -%}
+      <span class="knr-progress__label">3 échantillons offert</span>
+    </div>
+    <div class="knr-progress__segment" data-segment="3">
+      <div class="knr-progress__bar">
+        <div class="knr-progress__fill" data-knr-fill-3></div>
+      </div>
+    </div>
+    <div class="knr-progress__milestone" data-milestone="3">
+      {%- render 'knr-icon-gift' -%}
+      <span class="knr-progress__label">1 produit offert</span>
+    </div>
+    <div class="knr-progress__segment" data-segment="4">
+      <div class="knr-progress__bar">
+        <div class="knr-progress__fill" data-knr-fill-4></div>
+      </div>
+    </div>
+  </div>
+</div>

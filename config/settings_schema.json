@@ -2116,5 +2116,318 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "KNR Cart Drawer",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Thresholds"
+      },
+      {
+        "type": "range",
+        "id": "knr_threshold_shipping",
+        "label": "Free Shipping Threshold (€)",
+        "min": 20,
+        "max": 100,
+        "step": 5,
+        "default": 50
+      },
+      {
+        "type": "range",
+        "id": "knr_threshold_samples",
+        "label": "Free Samples Threshold (€)",
+        "min": 30,
+        "max": 150,
+        "step": 5,
+        "default": 75
+      },
+      {
+        "type": "range",
+        "id": "knr_threshold_gift",
+        "label": "Free Gift Threshold (€)",
+        "min": 50,
+        "max": 200,
+        "step": 5,
+        "default": 100
+      },
+      {
+        "type": "header",
+        "content": "Messages"
+      },
+      {
+        "type": "text",
+        "id": "knr_msg_below_shipping",
+        "label": "Below Shipping Message",
+        "default": "Plus que {amount}€ pour bénéficier de la livraison offerte."
+      },
+      {
+        "type": "text",
+        "id": "knr_msg_below_samples",
+        "label": "Below Samples Message",
+        "default": "Plus que {amount}€ pour être éligible à 3 échantillons offerts."
+      },
+      {
+        "type": "text",
+        "id": "knr_msg_below_gift",
+        "label": "Below Gift Message",
+        "default": "Plus que {amount}€ pour bénéficier d'un produit gratuit."
+      },
+      {
+        "type": "text",
+        "id": "knr_msg_all_unlocked",
+        "label": "All Unlocked Message",
+        "default": "Bravo, vous bénéficiez de tous vos cadeaux !"
+      },
+      {
+        "type": "header",
+        "content": "Samples"
+      },
+      {
+        "type": "text",
+        "id": "knr_sample_collection",
+        "label": "Sample Collection Handle",
+        "default": "sample"
+      },
+      {
+        "type": "range",
+        "id": "knr_max_samples",
+        "label": "Max Samples",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "header",
+        "content": "Free Gift"
+      },
+      {
+        "type": "text",
+        "id": "knr_free_gift_variant_id",
+        "label": "Free Gift Variant ID",
+        "default": "0"
+      },
+      {
+        "type": "header",
+        "content": "Drawer Panel"
+      },
+      {
+        "type": "range",
+        "id": "knr_drawer_width",
+        "label": "Drawer Width (px)",
+        "min": 320,
+        "max": 600,
+        "step": 10,
+        "default": 500
+      },
+      {
+        "type": "color",
+        "id": "knr_drawer_bg",
+        "label": "Drawer Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "range",
+        "id": "knr_overlay_opacity",
+        "label": "Overlay Opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 40
+      },
+      {
+        "type": "header",
+        "content": "Colors"
+      },
+      {
+        "type": "color",
+        "id": "knr_color_text",
+        "label": "Body Text",
+        "default": "#4A4A4A"
+      },
+      {
+        "type": "color",
+        "id": "knr_color_text_dark",
+        "label": "Primary / Dark Text",
+        "default": "#1A1A1A"
+      },
+      {
+        "type": "color",
+        "id": "knr_color_text_muted",
+        "label": "Muted Text",
+        "default": "#7A7A7A"
+      },
+      {
+        "type": "color",
+        "id": "knr_color_track",
+        "label": "Borders / Track",
+        "default": "#D3D3D3"
+      },
+      {
+        "type": "color",
+        "id": "knr_color_banner_bg",
+        "label": "Banner Background",
+        "default": "#F6F8F4"
+      },
+      {
+        "type": "color",
+        "id": "knr_color_accent",
+        "label": "Accent Color",
+        "default": "#DCD7CA"
+      },
+      {
+        "type": "header",
+        "content": "CTA Button"
+      },
+      {
+        "type": "color",
+        "id": "knr_cta_bg",
+        "label": "Button Background",
+        "default": "#1A1A1A"
+      },
+      {
+        "type": "color",
+        "id": "knr_cta_color",
+        "label": "Button Text Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "knr_cta_hover_bg",
+        "label": "Button Hover Background",
+        "default": "#333333"
+      },
+      {
+        "type": "range",
+        "id": "knr_cta_radius",
+        "label": "Button Border Radius (px)",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Header Badge"
+      },
+      {
+        "type": "color",
+        "id": "knr_header_badge_bg",
+        "label": "Badge Background",
+        "default": "#DCD7CA"
+      },
+      {
+        "type": "color",
+        "id": "knr_header_badge_color",
+        "label": "Badge Text Color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "knr_header_badge_border",
+        "label": "Badge Border Color",
+        "default": "#000000"
+      },
+      {
+        "type": "header",
+        "content": "Progress Bar"
+      },
+      {
+        "type": "color",
+        "id": "knr_progress_fill_color",
+        "label": "Progress Fill Color",
+        "default": "#DCD7CA"
+      },
+      {
+        "type": "range",
+        "id": "knr_progress_bar_height",
+        "label": "Bar Height (px)",
+        "min": 3,
+        "max": 12,
+        "step": 1,
+        "default": 5
+      },
+      {
+        "type": "header",
+        "content": "Cart Items"
+      },
+      {
+        "type": "range",
+        "id": "knr_item_image_size",
+        "label": "Product Image Size (px)",
+        "min": 50,
+        "max": 100,
+        "step": 2,
+        "default": 72
+      },
+      {
+        "type": "color",
+        "id": "knr_star_filled_color",
+        "label": "Star Filled Color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "knr_star_empty_color",
+        "label": "Star Empty Color",
+        "default": "#CCCCCC"
+      },
+      {
+        "type": "header",
+        "content": "Sample Drawer"
+      },
+      {
+        "type": "range",
+        "id": "knr_sample_drawer_width",
+        "label": "Sample Drawer Width (px)",
+        "min": 320,
+        "max": 600,
+        "step": 10,
+        "default": 500
+      },
+      {
+        "type": "color",
+        "id": "knr_sample_slot_border_color",
+        "label": "Slot Border Color",
+        "default": "#C8C8C8"
+      },
+      {
+        "type": "range",
+        "id": "knr_sample_slot_size",
+        "label": "Slot Size (px)",
+        "min": 30,
+        "max": 70,
+        "step": 2,
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "knr_sample_grid_columns",
+        "label": "Grid Columns",
+        "min": 2,
+        "max": 4,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "color",
+        "id": "knr_sample_confirm_bg",
+        "label": "Confirm Button Background",
+        "default": "#1A1A1A"
+      },
+      {
+        "type": "color",
+        "id": "knr_sample_confirm_color",
+        "label": "Confirm Button Text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "knr_sample_confirm_hover_bg",
+        "label": "Confirm Button Hover",
+        "default": "#333333"
+      }
+    ]
   }
 ]
